@@ -579,26 +579,13 @@
     .price-card.featured .price-btn:hover { background: #bf2f17; border-color: #bf2f17; }
     .price-btn { min-height: 46px; }
     .price-card li::before, .price-card.featured li::before { background: var(--muted); width: 3px; height: 3px; }
-    .price-anchor { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font: 12px ui-monospace, monospace; color: var(--muted); }
-    .price-anchor s { color: #8c8c94; }
-    .save-pill { padding: 2px 8px; background: rgba(15,118,110,.1); color: var(--teal); font-weight: 700; border-radius: 999px; }
 
-    /* 10/10 Paywall additions: What it costs + Verifiable Proof + Objection FAQ + Fitts's Law CTA */
+    /* Pilot evidence and FAQ */
     .pw-block { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
     .pw-block-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
     .pw-block-head h3 { font-size: 20px; letter-spacing: -.03em; margin: 0; }
     .pw-block-head span { font: 12px ui-monospace, monospace; color: var(--muted); }
 
-    .cost-table-wrap { overflow-x: auto; }
-    .cost-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 540px; }
-    .cost-table th, .cost-table td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: left; }
-    .cost-table th { font: 700 12px ui-monospace, monospace; color: var(--muted); border-bottom: 1px solid rgba(17,19,21,.16); }
-    .cost-table th.col-qv, .cost-table td.col-qv { background: var(--subtle); color: var(--dark); font-weight: 600; }
-    .cost-table .c-price { display: block; font-size: 18px; font-weight: 800; letter-spacing: -.03em; color: var(--dark); margin-top: 2px; }
-    .cost-table th.col-qv .c-price { color: var(--teal); }
-    .cost-table .c-sub { display: block; font: 11px ui-monospace, monospace; color: var(--muted); font-weight: 400; }
-    .cost-ok { color: var(--teal); font-weight: 700; }
-    .cost-no { color: #a1a1aa; }
 
     .proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .proof-card { padding: 18px 20px; border: 1px solid var(--line); background: #fff; }
@@ -713,8 +700,8 @@
           <button type="button" id="copyInstall" aria-live="polite">Copy</button>
         </div>
         <div class="hero-btns">
-          <a class="btn-primary" href="#beta">See Beta options</a>
-          <a href="reports.html">Reports ↗</a>
+          <a class="btn-primary" href="solutions/quantum-labs.html#qutip-quickstart" data-qverif-event="case_study_click" data-qverif-placement="homepage_hero">Run the QuTiP example</a>
+          <a href="#beta">See pilot options</a>
         </div>
       </div>
 
@@ -765,19 +752,19 @@
         <p class="kpi-desc">Unpatched PyPI 5.3.1 vs. 30/30 on PR #3027.</p>
       </div>
       <div class="kpi-cell">
-        <span class="tag">Live Frontier + Python</span>
+        <span class="tag">Exploratory model evaluation</span>
         <div class="kpi-num" id="kpi-live">—</div>
         <p class="kpi-desc" id="kpi-live-desc">Exploratory pass rate on adaptive tomography.</p>
       </div>
       <div class="kpi-cell">
         <span class="tag">Grader Speed (p99)</span>
         <div class="kpi-num teal" id="kpi-speed">0.16 ms</div>
-        <p class="kpi-desc">Deterministic CPU grading across 6 mechanisms.</p>
+        <p class="kpi-desc">CPU grader latency for the public adaptive tomography task.</p>
       </div>
       <div class="kpi-cell">
         <span class="tag">Constant-Guess Gate</span>
         <div class="kpi-num teal" id="kpi-cheat">0 / 560</div>
-        <p class="kpi-desc">Shortcut passes across all environments.</p>
+        <p class="kpi-desc">Passes by designated constant-guess policies across six environments.</p>
       </div>
     </section>
 
@@ -843,7 +830,7 @@
     <div class="sec-head" id="evidence">
       <div>
         <span class="tag" id="liveTag">Exploratory Live Calibration · 66 Scored Episodes</span>
-        <h2>Live calibration results</h2>
+        <h2>Recorded calibration results</h2>
       </div>
       <p>Filter benchmarks and inspect Wilson 95% intervals.</p>
     </div>
@@ -932,10 +919,10 @@
     <div class="sec-head" id="solutions">
       <div>
         <span class="tag">What You Receive &amp; How It Plugs In</span>
-        <h2>Built for AI labs, quantum teams &amp; investors</h2>
+        <h2>Built for quantum software and AI evaluation teams</h2>
       </div>
       <p>
-        Select your team below to see the exact artifacts delivered on Day 1 and how QVerif runs inside your stack.
+        Explore workflows for physics evaluations, simulator regression testing, and offline deployment.
       </p>
     </div>
 
@@ -952,9 +939,9 @@
           <span class="st-sub">GitHub Actions · JUnit · PR Safety Checks</span>
         </button>
         <button class="sol-tab" role="tab" aria-selected="false" data-track="inv">
-          <span class="st-kicker">Investors &amp; Technical Advisors</span>
-          <span class="st-title">Defensible Moat &amp; Delivery</span>
-          <span class="st-sub">Why a quick script can't replace QVerif</span>
+          <span class="st-kicker">Technical evaluation</span>
+          <span class="st-title">Verification &amp; Deployment</span>
+          <span class="st-sub">Methodology and offline bundles</span>
         </button>
       </div>
 
@@ -974,11 +961,11 @@
     <!-- PUBLIC BETA & FOUNDING BETA PRICING (10/10 PAYWALL STRUCTURE) -->
     <div class="sec-head" id="beta">
       <div>
-        <span class="tag">QVerif v1.0.0 · Delivered in 48 Hours</span>
+        <span class="tag">Evaluation and pricing</span>
         <h2>Catch silent physics bugs before they merge.</h2>
       </div>
       <p>
-        Verify QVerif on your own blinded defect for $0 first. Only upgrade to the 4-week Founding Beta Pilot ($1,500 one-time — no auto-renewal) after you see it catch real regressions.
+        Verify QVerif on your own blinded defect for $0 first. The four-week Founding Beta Pilot costs $1,500 once. Scope and delivery timing are agreed before work begins.
       </p>
     </div>
 
@@ -987,8 +974,8 @@
         <div class="price-card">
           <span class="tag">Available Now · MIT Public Core</span>
           <h3>Public Core + Blinded Proof</h3>
-          <div class="price-num">$0 <small>/ free forever on PyPI</small></div>
-          <p class="p-sub">Catch a real physics bug in 10 minutes—before spending a dollar.</p>
+          <div class="price-num">$0 <small>MIT-licensed on PyPI</small></div>
+          <p class="p-sub">Install the public package or request a free check on one historical defect.</p>
           <ul class="p-list">
             <li><strong>1-line pytest checks:</strong> Density matrices, CPTP channels &amp; Heisenberg gates</li>
             <li><strong>Auto <code>repro.py</code> shrinking:</strong> Minimal runnable witnesses for GitHub Issues</li>
@@ -999,16 +986,15 @@
         </div>
 
         <div class="price-card featured">
-          <span class="tag">Founding Beta · First 5 Teams</span>
+          <span class="tag">Founding Beta</span>
           <h3>4-Week Founding Beta Pilot</h3>
-          <div class="price-num">$1,500 <small>one-time · $375 / week</small></div>
-          <div class="price-anchor"><s>$5,000 standard</s> <span class="save-pill">Save 70%</span></div>
-          <p class="p-sub">Air-gapped CI gate or sealed RLVR pack in 48 hours. Zero recurring billing.</p>
+          <div class="price-num">$1,500 <small>one-time · 4 weeks</small></div>
+          <p class="p-sub">Choose a CI integration or a sealed physics evaluation pack. No automatic renewal.</p>
           <ul class="p-list">
             <li><strong>Block silent PR bugs:</strong> Custom <code>qverif-ci</code> gate for up to 3 real defects</li>
             <li><strong>4 Sealed RLVR Suites:</strong> Quantum Walk, Lindblad, Weyl–Wigner &amp; QEC</li>
             <li><strong>100% offline delivery:</strong> Private SHA-256 salt, wheel &amp; <code>Dockerfile.sandbox</code></li>
-            <li><strong>Direct founder support:</strong> 48h turnaround over your 4-week pilot</li>
+            <li><strong>Direct founder support:</strong> Direct support throughout the four-week pilot</li>
           </ul>
           <button class="price-btn" data-plan="founding-pilot">Reserve Founding Pilot — $1,500 →</button>
         </div>
@@ -1017,7 +1003,7 @@
           <span class="tag">Annual Retainer · Custom Scope</span>
           <h3>Enterprise &amp; Quarterly Refresh</h3>
           <div class="price-num">Custom <small>/ annual contract</small></div>
-          <p class="p-sub">Uncontaminated frontier physics evals year-round with exclusive IP.</p>
+          <p class="p-sub">Private physics evaluations and custom verification for your team.</p>
           <ul class="p-list">
             <li><strong>Quarterly fresh mechanisms:</strong> New physics benchmarks every 90 days</li>
             <li><strong>Exclusive IP option:</strong> Private mechanisms never licensed elsewhere</li>
@@ -1028,73 +1014,27 @@
         </div>
       </div>
 
-      <!-- PRICE ANCHORING: WHAT IT COSTS -->
-      <div class="pw-block">
-        <div class="pw-block-head">
-          <h3>What it costs compared to the alternatives</h3>
-          <span>Price anchor · One-time pilot vs. engineering time</span>
-        </div>
-        <div class="cost-table-wrap">
-          <table class="cost-table">
-            <thead>
-              <tr>
-                <th>Capability</th>
-                <th class="col-qv">QVerif Founding Pilot<span class="c-price">$1,500</span><span class="c-sub">one-time · 4 weeks</span></th>
-                <th>1 Senior Engineer Week<span class="c-price">~$4,500</span><span class="c-sub">internal build time</span></th>
-                <th>1 Silent Physics Bug<span class="c-price">$25,000+</span><span class="c-sub">wasted GPU / retraction</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Independent analytical oracle (doesn't share simulator math)</td>
-                <td class="col-qv"><span class="cost-ok">✓</span> Included</td>
-                <td><span class="cost-no">—</span> Usually shares code</td>
-                <td><span class="cost-no">—</span></td>
-              </tr>
-              <tr>
-                <td>Catches convention flips, NaN Bures &amp; Heisenberg violations</td>
-                <td class="col-qv"><span class="cost-ok">✓</span> &lt; 1 ms in CI</td>
-                <td>Partial / ad-hoc</td>
-                <td>Caught post-merge</td>
-              </tr>
-              <tr>
-                <td>Auto-shrinks failures to runnable <code>repro.py</code></td>
-                <td class="col-qv"><span class="cost-ok">✓</span> Built-in</td>
-                <td><span class="cost-no">—</span> Manual debugging</td>
-                <td>Days of triage</td>
-              </tr>
-              <tr>
-                <td>Air-gapped wheel + 4 sealed RLVR mechanisms</td>
-                <td class="col-qv"><span class="cost-ok">✓</span> Delivered in 48h</td>
-                <td>Weeks to design &amp; QA</td>
-                <td><span class="cost-no">—</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
       <!-- VERIFIABLE PROOF (NO FAKE REVIEWS) -->
       <div class="pw-block">
         <div class="pw-block-head">
-          <h3>Verified on real physics codebases</h3>
-          <span>Reproducible measurements · <a href="reports.html">Full audit reports ↗</a></span>
+          <h3>Evidence you can inspect</h3>
+          <span><a href="reports.html">Benchmark reports and data ↗</a></span>
         </div>
         <div class="proof-grid">
           <div class="proof-card">
             <span class="tag">QuTiP 5.3.1 (#3024)</span>
             <div class="proof-metric">0/30 → <em>30/30</em></div>
-            <p>Caught 29 fidelity overshoots (<code>F &gt; 1.0</code> crashing Bures metrics to <code>NaN</code>) on PyPI <code>qutip==5.3.1</code> vs. 100% pass on upstream PR #3027 in <strong>0.74 ms p95</strong>.</p>
+            <p>In the recorded fidelity suite, no cases passed before the upstream fix and all 30 passed after it. <a href="solutions/quantum-labs.html#comparison">See the case study</a>.</p>
           </div>
           <div class="proof-card">
-            <span class="tag">IBM sci-solvers (Live Run)</span>
-            <div class="proof-metric">20/20 <em>in 16.1 ms</em></div>
-            <p>Verified <code>complex_rdm.py</code> density-matrix physicality against PySCF trace violations with zero false positives.</p>
+            <span class="tag">Public adaptive tomography</span>
+            <div class="proof-metric">0/240 <em>constant guesses passed</em></div>
+            <p>The designated constant-guess policy passed none of the recorded cases in this public environment. <a href="reports.html">Explore the data</a>.</p>
           </div>
           <div class="proof-card">
             <span class="tag">PyPI v1.0.0 Public Core</span>
-            <div class="proof-metric">0/560 <em>hacks</em></div>
-            <p>Zero constant-guess passes across 6 deterministic oracles, <code>56/56</code> automated tests passing, and installable right now via <code>pip install qverif</code>.</p>
+            <div class="proof-metric">Install <em>from PyPI</em></div>
+            <p>The MIT-licensed public package includes pytest checks and two public environments. <a href="https://pypi.org/project/qverif/">View the package</a>.</p>
           </div>
         </div>
       </div>
@@ -1120,11 +1060,11 @@
           </details>
           <details>
             <summary>How fast does it plug into our existing pytest or GitHub Actions CI?</summary>
-            <p>Under 10 minutes. Install via <code>pip install qverif</code>, add <code>from qverif.testing import assert_density_matrix, assert_cptp_channel</code> to any existing test, or run <code>pytest --qverif-report=report.json</code>.</p>
+            <p>For an existing pytest project, install via <code>pip install qverif</code>, add <code>from qverif.testing import assert_density_matrix, assert_cptp_channel</code> to any existing test, or run <code>pytest --qverif-report=report.json</code>.</p>
           </details>
           <details>
             <summary>Can we pay by USD Wire / ACH invoice instead of a credit card?</summary>
-            <p>Yes. Click Reserve Founding Pilot below and switch the payment rail to <strong>USD Wire / ACH</strong> to receive an instant invoice, or pay directly by card / Apple Pay via Stripe.</p>
+            <p>Yes. Click Reserve Founding Pilot below and switch the payment rail to <strong>USD Wire / ACH</strong> to open an email requesting an invoice. Card payments open Stripe Checkout.</p>
           </details>
         </div>
       </div>
@@ -1133,10 +1073,10 @@
       <div class="pw-fitts">
         <div class="pw-reassure">
           <span class="chk">✓</span>
-          <span>Start with a <strong>$0 blinded proof</strong> or lock in the <strong>$1,500 one-time</strong> Founding Beta Pilot (no auto-renewal · delivered in 48h).</span>
+          <span>Start with a <strong>free blinded check</strong> or choose the <strong>$1,500 one-time</strong> Founding Beta Pilot.</span>
         </div>
         <div class="pw-fitts-actions">
-          <button type="button" class="btn-fitts-primary" data-plan="founding-pilot">Reserve Founding Beta Pilot — $1,500 (Save 70%) →</button>
+          <button type="button" class="btn-fitts-primary" data-plan="founding-pilot">Reserve Founding Beta Pilot — $1,500 →</button>
           <button type="button" class="btn-fitts-secondary" data-plan="public-core">Start $0 Blinded Proof First →</button>
         </div>
       </div>
@@ -1152,7 +1092,7 @@
           <label for="mPlan">Plan</label>
           <select id="mPlan">
             <option value="public-core" selected>Public Core + 1 Free Blinded Check ($0 — Beta)</option>
-            <option value="founding-pilot">Founding Beta Pilot ($1,500 one-time · Save 70%)</option>
+            <option value="founding-pilot">Founding Beta Pilot ($1,500 one-time)</option>
             <option value="enterprise">Enterprise &amp; Quarterly Refresh (Custom)</option>
           </select>
         </div>
@@ -1181,7 +1121,7 @@
           <input id="mEmail" type="email" placeholder="name@org.com" />
         </div>
         <div class="m-summary" id="mSummary"></div>
-        <div class="m-reassure" id="mReassure">✓ $0 blinded proof — pay nothing until QVerif catches your defect.</div>
+        <div class="m-reassure" id="mReassure">The free check opens an email draft so we can agree on what to test.</div>
         <div class="m-actions">
           <button type="button" class="btn-primary" id="mProceedBtn">Continue →</button>
           <button type="button" class="btn-secondary" id="mCopyBtn">Copy</button>
@@ -1191,7 +1131,7 @@
   </main>
 
   <footer class="container">
-    <span>QVerif · Automated Verification for Scientific AI · Kuala Lumpur / Singapore</span>
+    <span>QVerif · Founded by Heah Hung Xun</span>
     <span><a href="solutions/">Solutions</a> · <a href="reports.html">Reports</a> · <a href="mailto:heah@qverif.tech">heah@qverif.tech</a></span>
   </footer>
 
@@ -2057,15 +1997,15 @@ def run_solver(task: dict) -> dict:
           ],
         },
         inv: {
-          kicker: 'For Investors & Technical Advisors',
-          title: 'Why a quick script cannot replace QVerif',
-          lead: 'Single-turn arithmetic quizzes are easy to copy and easy for a Python-enabled model to solve. QVerif’s moat lives in interactive physics, independent oracle craft, and clean sealing.',
+          kicker: 'Technical evaluation',
+          title: 'Review the verifier and deployment bundle',
+          lead: 'Single-turn arithmetic quizzes are easy to copy and easy for a Python-enabled model to solve. QVerif combines interactive tasks with independent numerical checks and separately packaged private environments.',
           bullets: [
-            '<strong>Difficulty Survives Python Tools:</strong> Our live 4-lab sweep proves frontier models score just 16.7%–50.0% on multi-turn CV tomography and 0%–33.3% on non-Gaussian Weyl–Wigner cats <em>with</em> sandboxed NumPy &amp; SciPy.',
-            '<strong>Machine-Precision Independent Oracles:</strong> Every verifier is cross-checked to <code>1.3e-15</code> against independent numerical methods (45-dim Fock Kraus operators, <code>scipy.linalg.expm</code>, Hermitian congruence).',
-            '<strong>Recurring Refresh Economics:</strong> Hard tasks age as models advance. Customers buy falsifiable paid pilots transitioning into quarterly mechanism refreshes and CI invariant retainers.',
+            '<strong>Difficulty Survives Python Tools:</strong> In an exploratory sweep, tested models scored just 16.7%–50.0% on multi-turn CV tomography and 0%–33.3% on non-Gaussian Weyl–Wigner cats <em>with</em> sandboxed NumPy &amp; SciPy.',
+            '<strong>Machine-Precision Independent Oracles:</strong> The non-Gaussian cat verifier was cross-checked to <code>1.3e-15</code> against independent numerical methods (45-dim Fock Kraus operators, <code>scipy.linalg.expm</code>, Hermitian congruence).',
+            '<strong>Private evaluation refresh:</strong> Define the evaluation scope and success criteria before a pilot. Quarterly refreshes are available by agreement.',
           ],
-          outcome: 'MOAT // Domain-native physics taste + 0-leak sealed inventory + SHA-256 verified enterprise delivery bundles',
+          outcome: 'Offline bundles include checksums so your team can verify the delivered files.',
           tabs: [
             {
               label: 'Delivery Bundle',
@@ -2164,6 +2104,7 @@ Track B (Quantum / Photonics Software CI):
       const mProceedBtn = document.getElementById('mProceedBtn');
       const mCopyBtn = document.getElementById('mCopyBtn');
       let payMethod = 'card';
+      let modalTrigger;
 
       function updateOrderSummary() {
         const plan = mPlan.value;
@@ -2192,24 +2133,53 @@ Track B (Quantum / Photonics Software CI):
           mProceedBtn.textContent = QVERIF_PAYMENT_LINKS.foundingPilot
             ? 'Pay $1,500 via Stripe Checkout →'
             : 'Request Instant $1,500 Card Checkout Link →';
-          if (mReassure) mReassure.textContent = '✓ One-time $1,500 payment · No auto-renewal · Instant Stripe receipt & 48h delivery.';
+          if (mReassure) mReassure.textContent = 'One-time $1,500 payment in Stripe Checkout. No automatic renewal.';
         } else if (isPaidPilot && payMethod === 'invoice') {
           mProceedBtn.textContent = 'Request $1,500 USD Invoice (ACH / Wire) →';
-          if (mReassure) mReassure.textContent = '✓ One-time invoice · PO & corporate wire supported · No auto-renewal.';
+          if (mReassure) mReassure.textContent = 'Opens an email draft to request an invoice. No payment is taken here.';
         } else if (isPaidPilot && payMethod === 'blinded-first') {
           mProceedBtn.textContent = 'Start $0 Blinded Proof First →';
-          if (mReassure) mReassure.textContent = '✓ $0 upfront — pay only if QVerif catches your blinded defect.';
+          if (mReassure) mReassure.textContent = 'Opens an email draft to request a free blinded check.';
         } else {
-          mProceedBtn.textContent = 'Send Request via Email →';
-          if (mReassure) mReassure.textContent = '✓ Free during Beta · Delivered within 24 hours.';
+          mProceedBtn.textContent = 'Open email draft →';
+          if (mReassure) mReassure.textContent = isPaidPilot || plan === 'public-core'
+            ? 'Opens an email draft to request a free check.'
+            : 'Opens an email draft to discuss your enterprise requirements.';
         }
       }
 
-      function openPayModal(planKey) {
-        mPlan.value = planKey || 'public-core';
+      function openPayModal(trigger) {
+        modalTrigger = trigger;
+        mPlan.value = trigger.dataset.plan || 'public-core';
         updateOrderSummary();
         payModal.classList.add('open');
+        mPlan.focus();
       }
+
+      function closePayModal() {
+        payModal.classList.remove('open');
+        modalTrigger.focus();
+      }
+
+      payModal.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closePayModal();
+        }
+        if (event.key === 'Tab') {
+          const controls = [...payModal.querySelectorAll('button, input, select')]
+            .filter(control => control.getClientRects().length);
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
 
       mPayMethodBtns.forEach(btn => {
         btn.onclick = () => {
@@ -2220,10 +2190,10 @@ Track B (Quantum / Photonics Software CI):
       });
 
       document.querySelectorAll('[data-plan]').forEach(btn => {
-        btn.onclick = () => openPayModal(btn.dataset.plan);
+        btn.onclick = () => openPayModal(btn);
       });
-      document.getElementById('modalClose').onclick = () => payModal.classList.remove('open');
-      payModal.addEventListener('click', e => { if (e.target === payModal) payModal.classList.remove('open'); });
+      document.getElementById('modalClose').onclick = closePayModal;
+      payModal.addEventListener('click', e => { if (e.target === payModal) closePayModal(); });
       [mPlan, mTrack, mCompany, mEmail].forEach(el => el.addEventListener('input', updateOrderSummary));
 
       mProceedBtn.onclick = () => {
