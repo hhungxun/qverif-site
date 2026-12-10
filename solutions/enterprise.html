@@ -85,7 +85,7 @@
         <h1>Run QVerif inside your own network.</h1>
         <p class="sol-lead">
           No model weights, internal simulator code, or defect histories leave your perimeter. The offline trial
-          includes one compiled sealed environment and a signed, time-limited offline key. The paid lab licence includes all four sealed environments. The current build targets Linux x86-64 and CPython 3.13.
+          includes one compiled sealed environment and a signed, time-limited offline key. The paid lab licence includes all four sealed environments. Compiled wheels use CPython 3.13 on Windows x64, macOS 15+ (Apple Silicon and Intel), and Linux x86-64 (glibc 2.28+).
         </p>
         <div class="hero-btns">
           <a class="btn-primary" href="mailto:heah@qverif.tech?subject=QVerif%20Offline%20Enterprise%20Trial">Request an offline trial →</a>
@@ -125,13 +125,13 @@ manifest.sha256          <span class="c-dim"># integrity verification</span></pr
           <h3>Offline wheel delivery</h3>
           <p>
             Public wheels and sdists are checked in CI to exclude <code>sealed_envs/</code>, scripts, and internal reports.
-            Licensed environments install offline from local wheels inside the bundle’s <code>Dockerfile</code>.
+            Licensed environments install offline from the platform wheels and dependencies included in each bundle.
           </p>
         </div>
         <div class="ruled-row">
           <h3>Linux <code>bwrap</code> sandbox</h3>
           <p>
-            Model-generated Python runs inside <code>bubblewrap --unshare-all</code> with networking off, host home and
+            On Linux, model-generated Python runs inside <code>bubblewrap --unshare-all</code> with networking off, host home and
             workspace unmounted, both <code>qverif</code> and <code>qverif_sealed</code> masked across mounted
             <code>site-packages</code>, and <code>RLIMIT_CPU</code>, <code>RLIMIT_AS</code>, and <code>RLIMIT_NPROC</code> caps enforced.
           </p>

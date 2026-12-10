@@ -400,6 +400,9 @@
     .plan-group-title { margin: 28px 0 12px; font-size: 18px; }
     .plan-link { display: block; text-decoration: none; text-align: center; }
     .plan-actions { display: grid; gap: 8px; }
+    .binary-downloads { display: grid; gap: 6px; }
+    .binary-download { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; font-size: 13px; }
+    .binary-checksum { font-size: 11px; color: var(--muted); }
     .binary-install-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
     .price-card { padding: clamp(22px, 2.6vw, 34px); border-right: 1px solid var(--line); display: flex; flex-direction: column; }
     .price-card:last-child { border-right: 0; }
@@ -795,7 +798,7 @@
         <span class="tag">Evaluation and pricing</span>
         <h2>Physics verification and sealed environments</h2>
       </div>
-      <p>Choose verification tools for individuals and teams, or a separate offline environment licence for AI labs.</p>
+      <p>All compiled tiers use CPython 3.13 on Windows x64, macOS 15+ (Apple Silicon and Intel), or Linux x86-64 (glibc 2.28+).</p>
     </div>
 
     <section aria-label="QVerif plans">
@@ -805,20 +808,37 @@
           <span class="tag">Public Core</span>
           <h3>Physics Free</h3>
           <div class="price-num">$0</div>
-          <p class="p-sub">Try the compiled binary without a key. Linux x86-64 and CPython 3.13.</p>
+          <p class="p-sub">Try the compiled binary without a key.</p>
           <ul class="p-list">
             <li>Fuzz up to 30 cases per run</li>
             <li>Pytest checks and public demos</li>
             <li>Earlier MIT release remains on <a href="https://pypi.org/project/qverif/1.0.0/">PyPI</a></li>
           </ul>
-          <a class="price-btn plan-link" href="downloads/qverif-1.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl" download>Download Free binary</a>
-          <p class="binary-install-note">Install with <code>python3.13 -m pip install ./qverif-1.1.0-*.whl</code>. <a href="downloads/qverif-1.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.sha256">SHA-256</a></p>
+          <div class="binary-downloads" role="group" aria-label="Download the Free binary">
+            <div class="binary-download">
+              <a href="downloads/qverif-1.1.0-cp313-cp313-win_amd64.whl" download data-qverif-event="binary_download_click" data-qverif-placement="physics_free">Download Windows x64</a>
+              <a class="binary-checksum" href="downloads/qverif-1.1.0-cp313-cp313-win_amd64.whl.sha256" aria-label="Windows x64 SHA-256 checksum">SHA-256</a>
+            </div>
+            <div class="binary-download">
+              <a href="downloads/macos-arm64/qverif-1.1.0-cp313-cp313-macosx_10_13_universal2.whl" download data-qverif-event="binary_download_click" data-qverif-placement="physics_free">Download macOS Apple Silicon</a>
+              <a class="binary-checksum" href="downloads/macos-arm64/qverif-1.1.0-cp313-cp313-macosx_10_13_universal2.whl.sha256" aria-label="macOS Apple Silicon SHA-256 checksum">SHA-256</a>
+            </div>
+            <div class="binary-download">
+              <a href="downloads/macos-x86_64/qverif-1.1.0-cp313-cp313-macosx_10_13_universal2.whl" download data-qverif-event="binary_download_click" data-qverif-placement="physics_free">Download macOS Intel</a>
+              <a class="binary-checksum" href="downloads/macos-x86_64/qverif-1.1.0-cp313-cp313-macosx_10_13_universal2.whl.sha256" aria-label="macOS Intel SHA-256 checksum">SHA-256</a>
+            </div>
+            <div class="binary-download">
+              <a href="downloads/qverif-1.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl" download data-qverif-event="binary_download_click" data-qverif-placement="physics_free">Download Linux x86-64</a>
+              <a class="binary-checksum" href="downloads/qverif-1.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.sha256" aria-label="Linux x86-64 SHA-256 checksum">SHA-256</a>
+            </div>
+          </div>
+          <p class="binary-install-note">Install the downloaded wheel with <code>py -3.13 -m pip install &lt;wheel&gt;</code> on Windows or <code>python3.13 -m pip install &lt;wheel&gt;</code> on macOS and Linux.</p>
         </div>
         <div class="price-card featured">
           <span class="tag">Individual licence</span>
           <h3>Physics Pro</h3>
           <div class="price-num">$39 <small>monthly · $390 yearly</small></div>
-          <p class="p-sub">Compiled wheel and signed offline licence for one developer. Linux x86-64 and CPython 3.13.</p>
+          <p class="p-sub">Compiled wheel and signed offline licence for one developer.</p>
           <ul class="p-list">
             <li>Fuzz beyond the 30-case limit of the unlicensed binary</li>
             <li>Runnable reproducer exports and CI reports</li>

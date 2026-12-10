@@ -188,7 +188,7 @@
     if (csvBtn) {
       csvBtn.addEventListener("click", function () { track("report_export_click", { format: "csv" }); });
     }
-    document.querySelectorAll("a[download]").forEach(function (a) {
+    document.querySelectorAll("a[download]:not([data-qverif-event])").forEach(function (a) {
       a.addEventListener("click", function () { track("report_export_click", { format: "json" }); });
     });
   }
