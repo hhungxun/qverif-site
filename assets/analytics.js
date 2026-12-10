@@ -7,6 +7,7 @@
  *   - comparison_tab_click (e.g. QuTiP 5.3.1 #3024)
  *   - checkout_modal_open (plan)
  *   - stripe_checkout_click ($1,500 Founding Beta Pilot)
+ *   - case_study_click / quickstart_click / defect_check_click / evaluation_request_click
  *   - contact_email_click / report_export_click
  *
  * Zero cookies, zero PII. Paste your free Umami Cloud Website ID (recommended for
@@ -151,6 +152,7 @@
 
     // 6. Mailto & report exports
     document.querySelectorAll("a[href^='mailto:']").forEach(function (a) {
+      if (a.hasAttribute("data-qverif-event")) return;
       a.addEventListener("click", function () {
         track("contact_email_click", { label: a.textContent.trim().slice(0, 48) });
       });

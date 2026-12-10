@@ -122,9 +122,9 @@
     <section class="sec" id="qutip-quickstart">
       <div class="sec-head">
         <h2>Run the QuTiP example</h2>
-        <p>Use Python 3.13 for the published QuTiP wheel. Run this block in an empty folder in a POSIX shell to install QVerif and test the unpatched QuTiP build.</p>
+        <p>Use Python 3.11 or newer. Run this block in an empty folder in a POSIX shell to install QVerif and test the unpatched QuTiP build.</p>
       </div>
-      <pre class="code-block" id="qutip-install-and-run"><code>python3.13 -m venv .venv
+      <pre class="code-block" id="qutip-install-and-run"><code>python3 -m venv .venv
 .venv/bin/python -m pip install "qverif==1.0.0" "qutip==5.3.1"
 cat &gt; qutip_demo.py &lt;&lt;'PY'
 from qutip import Qobj, fidelity as qutip_fidelity
