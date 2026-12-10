@@ -81,7 +81,7 @@
 
   // Bind high-intent UI interactions once DOM is ready
   function bindEvents() {
-    // 1. 32s Launch Film engagement
+    // 1. Homepage demo engagement
     var vid = document.getElementById("demoVideo");
     if (vid) {
       var played = false;
@@ -96,11 +96,6 @@
         }
       });
     }
-    document.querySelectorAll("#demoChapters .demo-chap").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        track("demo_chapter_click", { chapter: btn.textContent.trim() });
-      });
-    });
 
     // 2. 3D Wigner preset clicks
     document.querySelectorAll("#pills3d button").forEach(function (btn) {

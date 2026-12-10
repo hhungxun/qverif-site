@@ -250,15 +250,6 @@
       margin: 6px 0 0; font-size: clamp(24px, 2.8vw, 34px);
       line-height: 1.08; letter-spacing: -.035em; color: var(--dark);
     }
-    .demo-chapters { display: flex; gap: 6px; flex-wrap: wrap; }
-    .demo-chap {
-      background: var(--subtle); color: var(--dark);
-      border: 1px solid var(--line);
-      padding: 7px 11px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em;
-      transition: all .15s;
-    }
-    .demo-chap:hover { border-color: var(--dark); }
-    .demo-chap.active { background: var(--dark); color: #fff; border-color: var(--dark); font-weight: 700; }
     .demo-frame {
       border: 1px solid var(--line);
       background: #fff;
@@ -271,6 +262,10 @@
     }
     .demo-foot a { color: var(--teal); text-decoration: none; }
     .demo-foot a:hover { text-decoration: underline; }
+    .demo-transcript { margin-top: 12px; color: var(--muted); font-size: 14px; }
+    .demo-transcript summary { width: fit-content; cursor: pointer; }
+    .demo-transcript ol { max-width: 80ch; padding-left: 24px; }
+    .demo-transcript li { margin-bottom: 8px; overflow-wrap: anywhere; }
 
     /* Investor Proof Metrics Strip */
     .kpi-strip {
@@ -786,33 +781,35 @@
       </div>
     </section>
 
-    <!-- TECHNICAL DEMO VIDEO (BEFORE vs AFTER) -->
-    <section class="demo-sec" id="demo" aria-label="Technical demo video">
+    <section class="demo-sec" id="demo" aria-labelledby="demo-title">
       <div class="demo-top">
         <div>
-          <span class="tag">32s Film · Audio Enabled</span>
-          <h2>A simulator bug that passed pytest</h2>
-        </div>
-        <div class="demo-chapters" id="demoChapters">
-          <button type="button" class="demo-chap active" data-seek="0" aria-label="Play from 0 seconds">0:00</button>
-          <button type="button" class="demo-chap" data-seek="2.5" aria-label="Play from 2.5 seconds">0:02.5</button>
-          <button type="button" class="demo-chap" data-seek="6.5" aria-label="Play from 6.5 seconds">0:06.5</button>
-          <button type="button" class="demo-chap" data-seek="11.5" aria-label="Play from 11.5 seconds">0:11.5</button>
-          <button type="button" class="demo-chap" data-seek="17" aria-label="Play from 17 seconds">0:17</button>
-          <button type="button" class="demo-chap" data-seek="23" aria-label="Play from 23 seconds">0:23</button>
-          <button type="button" class="demo-chap" data-seek="27.5" aria-label="Play from 27.5 seconds">0:27.5</button>
+          <span class="tag">Product demo</span>
+          <h2 id="demo-title">How QVerif catches a simulator bug that passes pytest</h2>
         </div>
       </div>
       <div class="demo-frame">
-        <video id="demoVideo" controls loop playsinline preload="metadata" poster="assets/qverif-demo-poster.png">
+        <video id="demoVideo" controls playsinline preload="metadata" poster="assets/qverif-demo-poster.png"
+               aria-labelledby="demo-title">
           <source src="assets/qverif-demo.mp4" type="video/mp4" />
-          Your browser does not support embedded MP4 video.
+          <a href="assets/qverif-demo.mp4">Download the QVerif demo video</a>.
         </video>
       </div>
       <div class="demo-foot">
-        <span>Click play for audio · 1280×720 H.264 + SFX</span>
-        <span>Full breakdown → <a href="solutions/quantum-labs.html">QVerif for Quantum Labs</a></span>
+        <a href="solutions/quantum-labs.html">Read the QuTiP case study ↗</a>
+        <a href="solutions/ai-labs.html">Explore physics AI evaluations ↗</a>
       </div>
+      <details class="demo-transcript">
+        <summary>Video transcript</summary>
+        <ol>
+          <li>An example pytest smoke test passes on QuTiP 5.3.1. For a failing mixed state, QuTiP reports self-fidelity above 1 and a Bures distance of NaN.</li>
+          <li>From the source repository’s <code>scripts/</code> directory, running <code>python -m qverif.ci --fuzz qutip_demo:fidelity --cases 30 --emit-repro ./repro</code> catches fidelity above 1 and asymmetry. Eight of 30 fuzz cases pass.</li>
+          <li>QVerif reduces the failing input from six dimensions to three and writes <code>repro.py</code> and <code>witness.json</code>. Running <code>PYTHONPATH=. python repro/repro.py</code> reproduces the failure.</li>
+          <li>In a separate recorded fidelity CI suite, zero of 30 checks pass before the upstream patch and all 30 pass after it. QVerif can export JUnit XML or a pull request summary.</li>
+          <li>In the public adaptive tomography benchmark, a model chooses measurements and estimates a hidden quantum state. A constant-guess policy passes zero of 240 cases.</li>
+          <li>Try QVerif with <code>pip install qverif</code>.</li>
+        </ol>
+      </details>
     </section>
 
     <!-- CORE CAPABILITIES (CONCISE) -->
@@ -2254,26 +2251,6 @@ Track B (Quantum / Photonics Software CI):
     })();
   </script>
   <script src="solutions/solutions.js"></script>
-  <script>
-    (function () {
-      const vid = document.getElementById('demoVideo');
-      const btns = [...document.querySelectorAll('#demoChapters .demo-chap')];
-      if (!vid || !btns.length) return;
-      btns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          vid.currentTime = Number(btn.dataset.seek || 0);
-          vid.play().catch(() => {});
-        });
-      });
-      function syncChapter() {
-        const t = vid.currentTime;
-        const activeIdx = btns.reduce((active, btn, i) => t >= Number(btn.dataset.seek) ? i : active, 0);
-        btns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
-      }
-      vid.addEventListener('timeupdate', syncChapter);
-      vid.addEventListener('seeked', syncChapter);
-    })();
-  </script>
   <script defer src="assets/analytics.js"></script>
 </body>
 </html>
