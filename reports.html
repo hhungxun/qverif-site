@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Quantum Verification Benchmarks &amp; AI Evals | QVerif</title>
-  <meta name="description" content="Explore QVerif benchmark reports for verifier latency, multi-turn AI model calibration, and quantum state reconstruction. Download the benchmark data." />
+  <meta name="description" content="Reproduce a QuTiP fidelity regression, inspect recorded AI evaluations, and download QVerif's benchmark data and CI artifacts." />
   <link rel="canonical" href="https://qverif.tech/reports.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="QVerif" />
   <meta property="og:title" content="Quantum Verification Benchmarks &amp; AI Evals | QVerif" />
-  <meta property="og:description" content="Explore QVerif benchmark reports for verifier latency, multi-turn AI model calibration, and quantum state reconstruction. Download the benchmark data." />
+  <meta property="og:description" content="Reproduce a QuTiP fidelity regression, inspect recorded AI evaluations, and download QVerif's benchmark data and CI artifacts." />
   <meta property="og:url" content="https://qverif.tech/reports.html" />
   <meta property="og:image" content="https://qverif.tech/assets/qverif-demo-poster.png" />
   <meta property="og:image:width" content="1280" />
@@ -26,7 +26,7 @@
     body {
       margin: 0; color: #09090b; background: #fff;
       font: 15px/1.55 "Inter", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-      --red: #d9381e; --teal: #0f766e; --line: #d4d4d2; --muted: #52525b; --subtle: #f7f7f5;
+      --dark: #111315; --red: #d9381e; --teal: #0f766e; --line: #d4d4d2; --muted: #52525b; --subtle: #f7f7f5;
     }
     a { color: inherit; text-underline-offset: 4px; }
     button { cursor: pointer; }
@@ -60,9 +60,28 @@
       border-bottom: 1px solid var(--line);
     }
     .page-head h1 { font-size: clamp(28px, 3vw, 42px); letter-spacing: -.045em; margin: 0 0 6px; font-weight: 800; }
-    .page-head .report-quickstart { margin-top: 14px; }
-    .report-quickstart a { color: #0f766e; font-weight: 700; text-underline-offset: .2em; }
     .page-head p { color: var(--muted); margin: 0; max-width: 60ch; font-size: 14.5px; }
+    .report-intro { max-width: 76ch; margin-bottom: 20px; }
+    .report-intro h2 { margin: 0 0 6px; font-size: clamp(24px, 3vw, 36px); letter-spacing: -.04em; line-height: 1.15; }
+    .report-intro p, .evidence-note { margin: 0; color: var(--muted); }
+    .evidence-note { font-size: 13px; margin-top: 12px; }
+    .case-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); border: 1px solid var(--line); }
+    .case-layout h3 { margin: 0 0 8px; font-size: 17px; }
+    .case-layout p { margin: 0 0 12px; }
+    .case-layout pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; background: var(--subtle); border: 1px solid var(--line); }
+    .artifact-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: 13px; }
+    .report-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; gap: 12px; }
+    .report-paths a { padding: 12px 15px; border: 1px solid var(--line); }
+    .report-paths a:hover { border-color: var(--teal); }
+    .method-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: method; }
+    .method-steps li { display: grid; align-content: start; gap: 5px; padding: 12px; background: #fff; border: 1px solid var(--line); counter-increment: method; font-size: 13px; }
+    .method-steps li::before { content: counter(method); color: var(--teal); font: 700 12px ui-monospace, monospace; }
+    .method-steps span { color: var(--muted); }
+    @media (max-width: 800px) { .method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .method-steps { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 800px) {
+      .case-layout, .report-paths { grid-template-columns: minmax(0, 1fr); }
+    }
 
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 20px 0; }
     .tab-btn {
@@ -264,28 +283,73 @@
   <main class="container">
     <div class="page-head">
       <div>
-        <h1>Visual Benchmark Reports</h1>
-        <p>Interactive 3D phase-space replays, log-scale verifier speed horizons, model error spectra, and pipeline architecture.</p>
-        <p class="report-quickstart">QuTiP case study: a smoke test passed while returning a physically impossible fidelity, whereas QVerif rejected the unpatched build in CI and passed after the fix.
-          <a href="solutions/quantum-labs.html#qutip-quickstart"
-             data-qverif-event="case_study_click" data-qverif-placement="reports_intro">Run the QuTiP example ↗</a></p>
+        <h1>Physics verification reports</h1>
+        <p>Start with a reproduced simulator regression. Then inspect how the checks were measured, what the model runs show, and where the evidence is limited.</p>
       </div>
       <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
-        <div class="mono" id="report-meta" style="font-size:12px; color:var(--muted);">Loading telemetry...</div>
+        <div class="mono" id="report-meta" style="font-size:12px; color:var(--muted);">Calibration snapshot metadata</div>
         <div class="export-btns">
-          <a class="exp-btn" href="data/telemetry.json" download="qverif-telemetry.json">Download JSON ↓</a>
-          <button class="exp-btn" id="exportCsvBtn">Export CSV ↓</button>
+          <a class="exp-btn" href="data/telemetry.json" download="qverif-telemetry.json">Telemetry JSON ↓</a>
+          <button class="exp-btn" id="exportCsvBtn">Model episodes CSV ↓</button>
         </div>
       </div>
     </div>
 
     <div class="tabs" role="group" aria-label="Report views">
-      <button class="tab-btn active" data-tab="benchmarks">01 // Benchmarks &amp; Speed</button>
-      <button class="tab-btn" data-tab="replay">02 // 3D Phase-Space Replay</button>
-      <button class="tab-btn" data-tab="traces">03 // Model Error Spectrum</button>
-      <button class="tab-btn" type="button" data-tab="calibration">Calibration</button>
-      <button class="tab-btn" data-tab="spec">04 // Architecture &amp; Spec</button>
+      <button class="tab-btn active" type="button" data-tab="qutip-proof" aria-pressed="true">QuTiP case study</button>
+      <button class="tab-btn" type="button" data-tab="calibration" aria-pressed="false">Calibration</button>
+      <button class="tab-btn" type="button" data-tab="traces" aria-pressed="false">Model traces</button>
+      <button class="tab-btn" type="button" data-tab="benchmarks" aria-pressed="false">Grader latency</button>
+      <button class="tab-btn" type="button" data-tab="replay" aria-pressed="false">Tomography replay</button>
+      <button class="tab-btn" type="button" data-tab="spec" aria-pressed="false">Method</button>
     </div>
+
+    <section id="tab-qutip-proof" class="panel active" aria-labelledby="qutip-report-title">
+      <div class="report-intro">
+        <h2 id="qutip-report-title">Catching fidelity above its physical bound</h2>
+        <p>A density matrix compared with itself should have fidelity 1. On QuTiP 5.3.1, eigenvalue filtering near zero allowed a rank-deficient case to exceed that bound by about 10⁻⁸. On the reduced test state, that overshoot also produced a NaN Bures distance.</p>
+      </div>
+      <div class="case-layout">
+        <div class="cell">
+          <h3>Recorded CI comparison</h3>
+          <div class="scroll">
+            <table aria-label="Recorded QuTiP fidelity suite results">
+              <thead><tr><th scope="col">Configuration</th><th scope="col">Passed</th><th scope="col">p95 per case</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">QuTiP 5.3.1</th><td class="bad">0 / 30</td><td>1.495 ms</td></tr>
+                <tr><th scope="row">Local patched comparison</th><td class="ok">30 / 30</td><td>0.739 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="evidence-note">The local comparison applies the upstream eigenvalue filtering and guards the Bures calculations. The unpatched run recorded 29 fidelity-bound failures and one asymmetry failure. Timings are from this case suite on the test host.</p>
+          <div class="artifact-links">
+            <a href="https://github.com/qutip/qutip/issues/3024">Upstream issue</a>
+            <a href="https://github.com/qutip/qutip/pull/3027">Upstream fix</a>
+            <a href="data/qutip-3024/summary.json" download>CI summary JSON</a>
+            <a href="data/qutip-3024/unpatched.junit.xml" download>Unpatched JUnit</a>
+            <a href="data/qutip-3024/patched.junit.xml" download>Patched JUnit</a>
+            <a href="data/qutip-3024/test_qutip_fidelity_regression.py" download>Reduced pytest case</a>
+          </div>
+        </div>
+        <div class="cell">
+          <h3>Generate a failing case locally</h3>
+          <p>Save the <a href="data/qutip-3024/qutip_demo.py" download>QuTiP adapter</a> in an empty directory and run these commands there in a Python environment.</p>
+          <pre><code>pip install qverif==1.0.0 qutip==5.3.1
+python -m qverif.ci --fuzz qutip_demo:fidelity \
+  --cases 30 --emit-repro ./repro
+PYTHONPATH=. python repro/repro.py</code></pre>
+          <p class="evidence-note">This fuzz run is separate from the recorded CI comparison. On the recorded fuzz run, 22 of 30 cases failed and the emitted witness shrank from 6×6 to 3×3. Failures and reduction can vary with the numerical environment.</p>
+          <div class="artifact-links">
+            <a href="solutions/quantum-labs.html#qutip-quickstart">Full setup and expected output</a>
+            <a href="solutions/quantum-labs.html#defect-check" data-qverif-event="defect_check_click" data-qverif-placement="reports_case">Request a free check on your regression</a>
+          </div>
+        </div>
+      </div>
+      <div class="report-paths">
+        <a href="#calibration">Evaluate model pass rates, failure modes, and resource use ↗</a>
+        <a href="#benchmarks">Inspect what the latency benchmark measures ↗</a>
+      </div>
+    </section>
 
     <section id="tab-calibration" class="panel" aria-label="Recorded calibration results">
     <!-- INTERACTIVE VISUALIZATIONS -->
@@ -294,7 +358,7 @@
         <span class="tag" id="liveTag">Exploratory Recorded Runs · 66 Scored Episodes</span>
         <h2>Recorded calibration results</h2>
       </div>
-      <p>Inspect per-run sample sizes and Wilson 95% intervals. These exploratory runs are a snapshot of the configurations tested.</p>
+      <p>Compare measured pass rates and 95% Wilson intervals. The recorded model runs are small and use different tasks or tool modes. The reference strategies run on separate procedural cases, so the bars are descriptive.</p>
     </div>
     <div class="disc-banner" id="accountingBanner">Loading episode accounting...</div>
 
@@ -373,8 +437,7 @@
         <div class="chart-options" id="paretoOptions" aria-label="Inspect a model"></div>
         <div class="inspect-strip" id="paretoTip" aria-live="polite"></div>
         <div class="chart-legend">
-          <span><i class="swatch" style="background:#0f766e; opacity:.22; border:1px solid #0f766e;"></i>Exploratory target band (10–60%)</span>
-          <span><i class="swatch" style="background:#1d4ed8; border-radius:50%;"></i>Bubble size = Mean Fidelity</span>
+          <span><i class="swatch" style="background:#0f766e; border-radius:50%;"></i>Larger bubbles indicate higher mean fidelity</span>
         </div>
       </div>
     </section>
@@ -382,87 +445,102 @@
     </section>
 
     <!-- TAB 1: BENCHMARKS & SPEED HORIZON -->
-    <section id="tab-benchmarks" class="panel active">
-      <div class="grid-2">
-        <div class="cell">
-          <h2>Multi-Turn Strategy Separation</h2>
-          <div class="sub">Gaussian Tomography (Public) vs. Hidden-Graph Quantum Walk (Sealed) across Easy, Medium &amp; Hard tiers.</div>
-          <canvas id="dualTierCanvas" style="height:280px;"></canvas>
-          <div class="legend mono">
-            <span><i class="dot" style="background:#0f766e;"></i>Adaptive / Short-Time Physics</span>
-            <span><i class="dot" style="background:#d9381e;"></i>Naive Uniform / Long-Time</span>
-          </div>
-        </div>
-
+    <section id="tab-benchmarks" class="panel">
+      <div class="report-intro">
+        <h2>What the local grader costs</h2>
+        <p>Compare the time to grade one submission with the time to run a local reference workload. The measured workloads exclude model inference, network calls, and sandbox startup.</p>
+      </div>
+      <div class="case-layout">
         <div class="cell">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
             <div>
-              <h2>Log-Scale Latency Horizon (vs. 100 ms Ceiling)</h2>
-              <div class="sub">All 6 deterministic verifiers run 125×–1,700× faster than the 100 ms RL training ceiling.</div>
+              <h3>Latency by environment</h3>
+              <div class="sub">Observed percentiles on the recorded host, log scale.</div>
             </div>
             <div class="model-pills" id="latPctPills" style="margin-bottom:0;">
-              <button class="model-pill" data-p="p50_ms">p50</button>
-              <button class="model-pill" data-p="p95_ms">p95</button>
-              <button class="model-pill active" data-p="p99_ms">p99</button>
+              <button class="model-pill" type="button" data-p="p50_ms" aria-pressed="false">p50</button>
+              <button class="model-pill" type="button" data-p="p95_ms" aria-pressed="false">p95</button>
+              <button class="model-pill active" type="button" data-p="p99_ms" aria-pressed="true">p99</button>
             </div>
           </div>
-          <canvas id="latencyChart" style="height:280px;"></canvas>
+          <canvas id="latencyChart" role="img" aria-label="Recorded local grader and workload latencies. Exact values are in the adjacent table." style="height:280px;"></canvas>
           <div class="legend mono">
             <span><i class="dot" style="background:#0f766e;"></i>Grader-only (<span id="latLbl">p99</span> ms)</span>
-            <span><i class="dot" style="background:#09090b;"></i>Full episode E2E (<span id="latLbl2">p99</span> ms)</span>
-            <span><i class="dot" style="background:#d9381e;"></i>100 ms RLVR ceiling</span>
+            <span><i class="dot" style="background:#09090b;"></i>Local workload (<span id="latLbl2">p99</span> ms)</span>
           </div>
+        </div>
+        <div class="cell">
+          <h3 id="latencyTableTitle">Exact p99 values</h3>
+          <div class="scroll">
+            <table aria-labelledby="latencyTableTitle">
+              <thead><tr><th scope="col">Environment</th><th scope="col">Grade (ms)</th><th scope="col">Local (ms)</th></tr></thead>
+              <tbody id="latencyValues"></tbody>
+            </table>
+          </div>
+          <p class="evidence-note">Local timing includes the reference policy for interactive tasks and instance generation plus grading for single-turn tasks. These timings characterize this snapshot and host.</p>
         </div>
       </div>
 
-      <!-- Visual Anti-Hacking SVG Ring Gauges -->
+      <div class="report-intro" style="margin-top:24px">
+        <h3>Constant-guess controls</h3>
+        <p>Each environment checks one designated baseline. A zero pass count measures that specific policy on these trials.</p>
+      </div>
       <div class="ring-grid" id="ringGrid"></div>
     </section>
 
     <!-- TAB 2: INTERACTIVE 3D + 2D PHASE-SPACE REPLAY -->
     <section id="tab-replay" class="panel">
+      <div class="report-intro">
+        <h2>How the tomography estimate changes with each probe</h2>
+        <p>Step through one recorded simulated episode from the adaptive reference policy. The estimated covariance is fitted to the observations available at the selected turn.</p>
+      </div>
       <div class="grid-2">
         <div class="cell" style="background:#0b0d10; color:#f4f4f5;">
           <h2 style="color:#fff;">3D Wigner Surface Reconstruction</h2>
-          <div class="sub" style="color:#a1a1aa;">Drag to rotate · Watch the estimated 3D wavepacket sharpen onto the hidden squeezed axis.</div>
-          <canvas id="rep3d" style="height:310px; background:#090b0e; border-color:rgba(255,255,255,0.14); cursor:grab;"></canvas>
+          <div class="sub" style="color:#a1a1aa;">Drag to rotate the Gaussian shape at a fixed display height. The early pilot turns use a reference shape until a fit is available.</div>
+          <canvas id="rep3d" style="height:310px; background:#090b0e; border-color:rgba(255,255,255,0.14); cursor:grab; touch-action:pan-y;"></canvas>
           <div class="controls">
             <button class="pill-btn" id="playBtn" style="background:#fff; color:#09090b; border-color:#fff;">▶ Auto-Play</button>
-            <label class="mono" style="font-size:12px; color:#d4d4d8;">TURN <strong id="turn-label" style="color:#fff;">6/6</strong></label>
+            <label for="turn-slider" class="mono" style="font-size:12px; color:#d4d4d8;">Turn <strong id="turn-label" style="color:#fff;">6/6</strong></label>
             <input id="turn-slider" type="range" min="1" max="6" value="6" style="accent-color:#2dd4bf;" />
           </div>
           <div class="mono" id="prefix-status" style="font-size:11.5px; margin-top:10px; color:#2dd4bf;"></div>
         </div>
 
         <div class="cell">
-          <h2>2D Overhead Contours &amp; Homodyne Laser Rays</h2>
+          <h2>Phase-space contours and probe angles</h2>
           <div class="sub" id="replay-subtitle">Loading replay...</div>
           <canvas id="phase2d" style="height:230px;"></canvas>
           <h2 style="margin-top:18px; font-size:16px;">Fidelity Convergence Across Turns</h2>
           <canvas id="convChart" style="height:120px; margin-top:6px;"></canvas>
+          <p class="evidence-note">The 2D view shows the hidden state in teal, the uniform reference in red, and the fit in black. The convergence chart compares the fit with simulator ground truth, which is known for this recorded episode.</p>
         </div>
       </div>
     </section>
 
     <!-- TAB 3: MODEL ERROR SPECTRUM & LIVE OPENROUTER SHOT AUDIT -->
     <section id="tab-traces" class="panel">
+      <div class="report-intro">
+        <h2>Inspect failures at the episode level</h2>
+        <p>The heatmap aligns the recorded tomography runs by seed. The convention plot below is a separate three-seed diagnostic for each of two models.</p>
+      </div>
       <div id="reportsAcctBanner" class="mono" style="margin-bottom:16px; padding:10px 14px; border:1px solid var(--line); background:var(--subtle); font-size:11.5px; color:var(--muted);"></div>
       <div class="heat-wrap">
         <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px;">
           <div>
-            <h2>Per-Seed Fidelity Heatmap Matrix (Models × Identical Seeds)</h2>
-            <div class="sub" style="margin-bottom:0;">Hover any cell to inspect exact fidelity, shots, Python tool calls, and failure cause. Click any cell to load its full trace below.</div>
+            <h2>Tomography fidelity by seed</h2>
+            <div class="sub" style="margin-bottom:0;">Select a cell to open that episode’s trace. Focus or hover a cell for its fidelity, shot use, and failure reason.</div>
           </div>
           <span class="mono" style="font-size:11px; color:var(--muted);">PASS THRESHOLD: F ≥ 0.93</span>
         </div>
         <div class="heat-grid" id="seedHeatmap"></div>
-        <div class="heat-detail" id="heatDetail">Hover or click any (Model, Seed) cell above for per-episode diagnostics.</div>
+        <div class="heat-detail" id="heatDetail" aria-live="polite">Select an episode to inspect its diagnostics.</div>
       </div>
 
       <div class="grid-2">
         <div class="cell">
-          <h2>Predicted vs. True Physics (Error Spectrum)</h2>
-          <div class="sub">Perfect physics falls on the black diagonal. Both GPT-6.2 Sol &amp; DeepSeek V4.1 Flash fall along exact error lines (×ln 2 and ×0.5).</div>
+          <h2>Convention errors against the oracle</h2>
+          <div class="sub">Recorded 9 Dec 2026. Three seeds per model, no tools, v0.1 circuit schema. The guide lines show agreement, a nats-to-bits mismatch, and a factor-of-two normalization error.</div>
           <canvas id="scatterCanvas" style="height:300px;"></canvas>
           <div class="legend mono">
             <span><i class="dot" style="background:#0f766e;"></i>Purity (Exact on 1:1 line)</span>
@@ -472,7 +550,7 @@
         </div>
 
         <div class="cell">
-          <h2>Recorded OpenRouter Calibration</h2>
+          <h2>Recorded model runs</h2>
           <div class="sub">Exploratory runs recorded with Linux <code>bwrap --unshare-all</code>. Select a run to inspect its sample size, Python calls, and failures.</div>
           <div class="model-pills" id="liveModelPills"></div>
           <div id="liveRunMeta" class="mono" style="font-size:11.5px; color:var(--muted); margin-bottom:6px;"></div>
@@ -483,7 +561,7 @@
 
       <details style="margin-top:20px; border:1px solid var(--line); padding:14px 18px;">
         <summary class="mono" style="cursor:pointer; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;">
-          Expand Raw Graded Tables (All 6 Convention Seeds + Recorded OpenRouter Runs)
+          Download model episodes as CSV above, or expand the six convention results below
         </summary>
         <div id="rawTables" style="margin-top:16px;"></div>
       </details>
@@ -491,71 +569,46 @@
 
     <!-- TAB 4: VISUAL ARCHITECTURE & SPEC -->
     <section id="tab-spec" class="panel">
+      <div class="report-intro">
+        <h2>How the checks are built and run</h2>
+        <p>We generate or supply a case, obtain a prediction, and score it against known invariants or a reference computation. The reference and tolerances vary by task.</p>
+        <div class="artifact-links">
+          <a href="https://github.com/hhungxun/qverif/blob/8d8040307af0cef3e4cbc8cff9dd091e000a9439/src/qverif/qa/export_ui.py">Snapshot generator</a>
+          <a href="https://github.com/hhungxun/qverif/blob/8d8040307af0cef3e4cbc8cff9dd091e000a9439/src/qverif/eval/runner.py">Model evaluation runner</a>
+          <a href="https://github.com/hhungxun/qverif/blob/main/scripts/case_study_qutip_3024.py">QuTiP comparison harness</a>
+        </div>
+      </div>
       <div class="cell" style="border:1px solid var(--line); background:var(--subtle);">
-        <h2>End-to-End Verification Pipeline</h2>
-        <div class="sub">Zero shared state between untrusted model execution and deterministic physical grading.</div>
-        <svg viewBox="0 0 1100 185" style="width:100%; height:auto; display:block; background:#fff; border:1px solid #d4d4d2; padding:12px;">
-          <defs>
-            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#09090b"/>
-            </marker>
-          </defs>
-          <!-- Box 1 -->
-          <rect x="20" y="34" width="220" height="114" fill="#fafaf9" stroke="#09090b" stroke-width="1.5"/>
-          <text x="36" y="60" font-family="monospace" font-size="11" fill="#d9381e" font-weight="700">01 // GENERATOR</text>
-          <text x="36" y="84" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#09090b">Seeded Physics State</text>
-          <text x="36" y="106" font-family="monospace" font-size="11" fill="#52525b">Split-keyed RNG</text>
-          <text x="36" y="124" font-family="monospace" font-size="11" fill="#52525b">Randomized ℏ &amp; ordering</text>
-
-          <line x1="240" y1="91" x2="294" y2="91" stroke="#09090b" stroke-width="1.8" marker-end="url(#arr)"/>
-
-          <!-- Box 2 -->
-          <rect x="300" y="34" width="235" height="114" fill="#0b0d10" stroke="#09090b" stroke-width="1.5"/>
-          <text x="316" y="60" font-family="monospace" font-size="11" fill="#2dd4bf" font-weight="700">02 // ISOLATED SANDBOX</text>
-          <text x="316" y="84" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#fff">Model + bwrap Python</text>
-          <text x="316" y="106" font-family="monospace" font-size="11" fill="#a1a1aa">--unshare-all · no net</text>
-          <text x="316" y="124" font-family="monospace" font-size="11" fill="#a1a1aa">Grader &amp; /home masked</text>
-
-          <line x1="535" y1="91" x2="589" y2="91" stroke="#09090b" stroke-width="1.8" marker-end="url(#arr)"/>
-
-          <!-- Box 3 -->
-          <rect x="595" y="34" width="235" height="114" fill="#fafaf9" stroke="#09090b" stroke-width="1.5"/>
-          <text x="611" y="60" font-family="monospace" font-size="11" fill="#0f766e" font-weight="700">03 // PHYSICAL ORACLE</text>
-          <text x="611" y="84" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#09090b">0.16 ms Exact Grader</text>
-          <text x="611" y="106" font-family="monospace" font-size="11" fill="#52525b">ν_k ≥ 1 · Bures · CPTP</text>
-          <text x="611" y="124" font-family="monospace" font-size="11" fill="#52525b">Equivalence manifold check</text>
-
-          <line x1="830" y1="91" x2="884" y2="91" stroke="#09090b" stroke-width="1.8" marker-end="url(#arr)"/>
-
-          <!-- Box 4 -->
-          <rect x="890" y="34" width="190" height="114" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
-          <text x="906" y="60" font-family="monospace" font-size="11" fill="#0f766e" font-weight="700">04 // OUTPUT</text>
-          <text x="906" y="84" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#09090b">RL Reward / CI</text>
-          <text x="906" y="106" font-family="monospace" font-size="11" fill="#115e59">Prime Intellect Hub</text>
-          <text x="906" y="124" font-family="monospace" font-size="11" fill="#115e59">PASS / REJECT gate</text>
-        </svg>
+        <h2>Model evaluation pipeline</h2>
+        <div class="sub">The recorded Python-tool mode uses a Linux namespace sandbox to separate model-executed code from the grader.</div>
+        <ol class="method-steps">
+          <li><strong>Generate the case</strong><span>Choose a seeded state, circuit, or recorded regression. Set the unit and ordering conventions.</span></li>
+          <li><strong>Run the solver or model</strong><span>Collect its outputs. In Python-tool mode the model’s code runs in a Linux namespace sandbox.</span></li>
+          <li><strong>Check against the oracle</strong><span>Apply task-specific tolerances and checks such as uncertainty, fidelity bounds, or stabilizer equivalence.</span></li>
+          <li><strong>Record the outcome</strong><span>Export a CI result or a scored episode with its failure reason and available trace.</span></li>
+        </ol>
       </div>
 
       <div class="spec-grid">
         <div class="spec-box">
           <div class="mono" style="font-size:11px; color:var(--muted);">SPEC // 01</div>
-          <h3>Physicality Gate &amp; Non-Gaussian Cat Oracle</h3>
-          <p>Enforces Hermitian congruence ν_k ≥ 1 − 10⁻⁷ (rejecting ill-conditioned <code>diag(1e6, 2e-7)</code>), rationalized Scutaru fidelity to V = 10¹² I, and sealed Weyl–Wigner lossy cat calculus verified to <code>1.3e-15</code> vs. 45-dim Fock Kraus simulation.</p>
+          <h3>Physicality and task-specific tolerances</h3>
+          <p>Gaussian covariance checks use the declared ℏ and ordering when enforcing the uncertainty relation. Tomography uses Gaussian fidelity. The sealed cat and QEC tasks score their own observables and algebraic checks.</p>
         </div>
         <div class="spec-box">
           <div class="mono" style="font-size:11px; color:var(--muted);">SPEC // 02</div>
           <h3>Drop-In RL &amp; Eval Ecosystem Adapters</h3>
-          <p>Native adapters for <strong>Prime Intellect <code>verifiers</code></strong> (<code>load_environment</code>), <strong>Gymnasium v1.0</strong> (<code>GymQuantumEnv</code> for TRL / VeRL / SkyRL), and <strong>UK AISI <code>inspect_ai</code></strong> — all with opaque UUIDs and zero seed/oracle leaks.</p>
+          <p>Adapters for <strong>Prime Intellect <code>verifiers</code></strong>, <strong>Gymnasium</strong>, and <strong><code>inspect_ai</code></strong> expose the public environments through their respective interfaces. Task exports use opaque identifiers for model-facing evaluation.</p>
         </div>
         <div class="spec-box">
           <div class="mono" style="font-size:11px; color:var(--muted);">SPEC // 03</div>
           <h3>Physical-Oracle CI Regression Gate (<code>qverif-ci</code>)</h3>
-          <p><code>qverif-ci --solver module:fn --junit ci.xml</code> validates any quantum-optics or scientific codebase against Heisenberg bounds, ℏ/ordering invariance, and 5-observable oracles with standard CI exit codes.</p>
+          <p><code>qverif-ci --solver module:fn --junit ci.xml</code> runs the Gaussian circuit checks against a solver adapter. Cases cover Heisenberg bounds, ℏ and ordering conventions, and five observables. Fidelity has its own suite.</p>
         </div>
         <div class="spec-box">
           <div class="mono" style="font-size:11px; color:var(--muted);">SPEC // 04</div>
-          <h3>Zero-Leak Packaging &amp; Concurrent <code>qverif-eval</code></h3>
-          <p>Sealed mechanisms (<code>QuantumWalk</code>, <code>LindbladSymmetry</code>, <code>WeylWigner</code>) are structurally excluded from both wheels &amp; sdists. <code>qverif-eval --workers N</code> benchmarks OpenRouter models with token &amp; failure-taxonomy tracking.</p>
+          <h3>Public package and sealed evaluations</h3>
+          <p>The public wheel and source distribution exclude sealed graders. Public telemetry includes selected recorded results and trajectories. The <code>qverif-eval</code> runner records token use and failure categories.</p>
         </div>
       </div>
     </section>
@@ -574,11 +627,10 @@
 
       const snapshotDate = new Date(data.meta.generated_at_unix * 1000).toISOString().slice(0, 10);
       document.getElementById('report-meta').textContent =
-        `Snapshot ${snapshotDate} (UTC) · Python ${data.meta.python} (${data.meta.host}) · BLAS=${data.meta.blas_threads}` +
+        `Benchmark snapshot • QVerif v${data.meta.version} · ${snapshotDate} UTC · Python ${data.meta.python} (${data.meta.host}) · BLAS=${data.meta.blas_threads}` +
         (data.meta.git_sha && data.meta.git_sha !== 'unknown' ? ` · rev ${data.meta.git_sha}` : '');
 
       const tomo = data.environments.find(e => e.id === 'adaptive-gaussian-tomography');
-      const qw = data.environments.find(e => e.id === 'ctqw-hidden-graph-id');
       const rep = data.replay;
 
       const reportTabs = [...document.querySelectorAll('.tab-btn')];
@@ -590,7 +642,7 @@
           btn.setAttribute('aria-pressed', active);
           document.getElementById('tab-' + btn.dataset.tab).classList.toggle('active', active);
         });
-        if (tab === 'benchmarks') { drawDualTier(); drawLatency(); }
+        if (tab === 'benchmarks') drawLatency();
         if (tab === 'replay') { drawReplay2D(); drawConvergence(); }
         if (tab === 'traces') { drawScatter(); }
       }
@@ -600,61 +652,16 @@
           selectReport(btn.dataset.tab);
         });
       });
-      const selectLinkedReport = () => selectReport(location.hash.slice(1) || 'benchmarks');
+      const selectLinkedReport = () => selectReport(location.hash.slice(1) || 'qutip-proof');
       window.addEventListener('hashchange', selectLinkedReport);
+      document.querySelectorAll('.report-paths a[href^="#"]').forEach(link => {
+        link.addEventListener('click', () => {
+          const target = reportTabs.find(btn => '#' + btn.dataset.tab === link.hash);
+          requestAnimationFrame(() => target?.focus());
+        });
+      });
       requestAnimationFrame(selectLinkedReport);
 
-      // ===== TAB 1A: DUAL TIER SEPARATION CHART =====
-      function drawDualTier() {
-        const cv = document.getElementById('dualTierCanvas');
-        const w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
-        cv.width = w * dpr; cv.height = h * dpr;
-        const c = cv.getContext('2d');
-        c.scale(dpr, dpr);
-
-        const padL = 42, padR = 16, padT = 26, padB = 46;
-        const plotW = w - padL - padR, plotH = h - padT - padB;
-        c.font = '10.5px ui-monospace, monospace';
-
-        for (let pct = 0; pct <= 100; pct += 25) {
-          const y = padT + plotH * (1 - pct / 100);
-          c.strokeStyle = pct === 0 ? '#09090b' : '#e4e4e2';
-          c.beginPath(); c.moveTo(padL, y); c.lineTo(w - padR, y); c.stroke();
-          c.fillStyle = '#71717a'; c.fillText(`${pct}%`, 6, y + 4);
-        }
-
-        const groups = [
-          ...tomo.tiers.map(t => ({ lbl: `CV:${t.tier[0].toUpperCase()}`, a: t.uniform_pass_pct, b: t.adaptive_pass_pct })),
-          ...(qw ? qw.tiers.map(t => ({ lbl: `QW:${t.tier[0].toUpperCase()}`, a: t.naive_long_pass_pct, b: t.short_time_pass_pct })) : []),
-        ];
-        const gw = plotW / groups.length;
-        const bw = Math.min(22, gw * 0.28);
-
-        // Divider between CV and QW
-        if (qw) {
-          const midX = padL + gw * 3;
-          c.strokeStyle = '#a1a1aa'; c.setLineDash([4, 4]);
-          c.beginPath(); c.moveTo(midX, padT); c.lineTo(midX, padT + plotH); c.stroke();
-          c.setLineDash([]);
-          c.fillStyle = '#52525b';
-          c.fillText('TOMOGRAPHY (PUBLIC)', padL + 8, 15);
-          c.fillText('QUANTUM WALK (SEALED)', midX + 8, 15);
-        }
-
-        groups.forEach((g, idx) => {
-          const cx = padL + gw * (idx + 0.5);
-          const ha = plotH * (g.a / 100), hb = plotH * (g.b / 100);
-          c.fillStyle = '#d9381e';
-          c.fillRect(cx - bw - 2, padT + plotH - ha, bw, ha);
-          c.fillStyle = '#0f766e';
-          c.fillRect(cx + 2, padT + plotH - hb, bw, hb);
-          c.fillStyle = '#09090b';
-          c.fillText(`${Math.round(g.b)}%`, cx + 1, padT + plotH - hb - 5);
-          c.fillText(g.lbl, cx - c.measureText(g.lbl).width / 2, h - 16);
-        });
-      }
-
-      // ===== TAB 1B: INTERACTIVE LOG-SCALE LATENCY HORIZON =====
       let latKey = 'p99_ms';
       function drawLatency() {
         const cv = document.getElementById('latencyChart');
@@ -663,20 +670,20 @@
         const c = cv.getContext('2d');
         c.scale(dpr, dpr);
 
-        const padL = 136, padR = 26, padT = 26, padB = 34;
+        const padL = w < 300 ? 94 : 126, padR = 22, padT = 24, padB = 34;
         const plotW = w - padL - padR, plotH = h - padT - padB;
-        const minLog = -2, maxLog = 2.15;
+        const minLog = -2;
+        const maxLog = Math.max(1, Math.ceil(Math.log10(Math.max(...data.environments.flatMap(env => [env.grader_latency[latKey], env.e2e_latency?.[latKey] ?? 0])))));
         const toX = ms => padL + plotW * ((Math.log10(Math.max(ms, 0.01)) - minLog) / (maxLog - minLog));
 
         c.font = '10.5px ui-monospace, monospace';
-        for (const tick of [0.01, 0.1, 1, 10, 100]) {
+        for (const tick of [0.01, 0.1, 1, 10, 100].filter(value => value <= 10 ** maxLog)) {
           const x = toX(tick);
-          c.strokeStyle = tick === 100 ? '#d9381e' : '#e4e4e2';
-          c.lineWidth = tick === 100 ? 1.8 : 1;
-          if (tick === 100) c.setLineDash([4, 3]);
+          c.strokeStyle = '#e4e4e2';
+          c.lineWidth = 1;
           c.beginPath(); c.moveTo(x, padT); c.lineTo(x, padT + plotH); c.stroke();
           c.setLineDash([]);
-          c.fillStyle = tick === 100 ? '#d9381e' : '#71717a';
+          c.fillStyle = '#71717a';
           c.fillText(`${tick}ms`, x - 14, h - 12);
         }
 
@@ -690,16 +697,23 @@
           'stabilizer-qec-clifford-codes': 'Stabilizer QEC',
         };
 
+        const label = latKey.replace('_ms', '');
+        document.getElementById('latencyTableTitle').textContent = `Exact ${label} values`;
+        document.getElementById('latencyValues').innerHTML = data.environments.map(e => `
+          <tr><th scope="row">${shortNames[e.id] || e.name}</th>
+          <td>${e.grader_latency[latKey].toFixed(3)}</td>
+          <td>${e.e2e_latency?.[latKey]?.toFixed(3) ?? '—'}</td></tr>`
+        ).join('');
+
         data.environments.forEach((e, idx) => {
           const y = padT + rowH * (idx + 0.5);
           c.fillStyle = '#09090b';
-          c.fillText(shortNames[e.id] || e.name.slice(0, 16), 10, y + 4);
+          c.fillText(shortNames[e.id] || e.name, 8, y + 4, padL - 16);
 
           const gVal = e.grader_latency[latKey];
           const gx = toX(gVal);
           c.fillStyle = '#0f766e';
           c.fillRect(padL, y - 10, Math.max(4, gx - padL), 10);
-          c.fillText(`${gVal.toFixed(2)}ms`, gx + 5, y - 1);
 
           if (e.e2e_latency && e.e2e_latency[latKey] != null) {
             const ex = toX(e.e2e_latency[latKey]);
@@ -711,7 +725,10 @@
       document.querySelectorAll('#latPctPills .model-pill').forEach(btn => {
         btn.onclick = () => {
           latKey = btn.dataset.p;
-          document.querySelectorAll('#latPctPills .model-pill').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('#latPctPills .model-pill').forEach(b => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', b === btn);
+          });
           const lbl = latKey.replace('_ms', '');
           document.getElementById('latLbl').textContent = lbl;
           document.getElementById('latLbl2').textContent = lbl;
@@ -751,22 +768,20 @@
               <text x="23" y="27" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="${color}">${cg.passed === 0 ? '0%' : '!'}</text>
             </svg>
             <div class="ring-meta">
-              <strong>${e.name.split(' ')[0]} ${e.name.split(' ')[1]}</strong>
-              <span>${cg.passed}/${cg.total} trivial pass · ${e.visibility}</span>
+              <strong>${e.name}</strong>
+              <span>${cg.passed}/${cg.total} passed · ${cg.policy} · ${e.visibility}</span>
             </div>
           </div>
         `;
       }).join('');
 
-      drawDualTier();
-      drawLatency();
 
       // ===== TAB 2: 3D + 2D SYNCED PHASE-SPACE REPLAY =====
       const slider = document.getElementById('turn-slider');
       slider.max = String(rep.turns.length);
       slider.value = String(rep.turns.length);
       document.getElementById('replay-subtitle').textContent =
-        `Seed ${rep.seed} (${rep.tier}) · ℏ=${rep.hbar} · η=${rep.efficiency} · Pass F ≥ ${rep.threshold}`;
+        `Seed ${rep.seed} (${rep.tier}) · ${rep.shot_budget} shots · ℏ=${rep.hbar} · η=${rep.efficiency} · Fidelity threshold ${rep.threshold}`;
 
       // Precompute fidelity per turn for convergence chart
       const det2 = v => v[0][0] * v[1][1] - v[0][1] * v[1][0];
@@ -898,10 +913,13 @@
         rpitch = Math.max(0.25, Math.min(1.25, rpitch + (e.clientY - rly) * 0.008));
         rlx = e.clientX; rly = e.clientY;
       });
-      r3d.addEventListener('pointerup', () => { rdrag = false; });
+      for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        r3d.addEventListener(event, () => { rdrag = false; });
+      }
 
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       function animRep3D() {
-        if (!rdrag) ryaw += 0.004;
+        if (!rdrag && !reducedMotion.matches) ryaw += 0.004;
         if (document.getElementById('tab-replay').classList.contains('active')) {
           const w = r3d.clientWidth, h = r3d.clientHeight, dpr = window.devicePixelRatio || 1;
           if (w > 0 && h > 0) {
@@ -1043,10 +1061,10 @@
           `${a.scored_displayed_episodes} scored below · ` +
           `Python executed in ${a.python_executed_episodes}/${a.tool_enabled_episodes} tool-enabled episodes.`;
       }
-      const liveRuns = (data.live_openrouter_runs || []).slice().sort((a, b) => {
-        if (a.env !== b.env) return a.env === 'adaptive-gaussian' ? -1 : 1;
-        return b.pass_pct - a.pass_pct;
-      });
+      const liveRuns = (data.live_openrouter_runs || []).slice().sort((a, b) =>
+        a.env.localeCompare(b.env) || b.pass_pct - a.pass_pct,
+      );
+      const shotBudget = run => tomo.tiers.find(t => t.tier === run.tier)?.shots ?? null;
       const pillWrap = document.getElementById('liveModelPills');
       const metaEl = document.getElementById('liveRunMeta');
       const catEl = document.getElementById('liveCatPills');
@@ -1056,10 +1074,13 @@
         return id.replace(/^(anthropic|openai|google|deepseek|meta-llama)\//, '');
       }
 
-      function renderLiveRun(idx) {
+      function renderLiveRun(idx, seed) {
         const run = liveRuns[idx];
         if (!run) return;
-        [...pillWrap.children].forEach((b, i) => b.classList.toggle('active', i === idx));
+        [...pillWrap.children].forEach((b, i) => {
+          b.classList.toggle('active', i === idx);
+          b.setAttribute('aria-pressed', i === idx);
+        });
         const envTag = run.env === 'weyl-wigner'
           ? 'Weyl–Wigner Cat (Sealed)'
           : (run.env === 'stabilizer-qec' ? 'Stabilizer QEC (Sealed)' : `CV Tomography (${run.tier})`);
@@ -1077,7 +1098,8 @@
         const isTomo = run.env === 'adaptive-gaussian' || !run.env;
         visEl.innerHTML = run.episodes.map(ep => {
           const col = ep.passed ? '#0f766e' : '#d9381e';
-          const barPct = isTomo ? Math.round((ep.shots_used / 240) * 100) : (ep.passed ? 100 : 12);
+          const budget = isTomo ? shotBudget(run) : null;
+          const barPct = budget ? (ep.shots_used / budget) * 100 : null;
           const steps = ep.trajectory || [];
           const traceHtml = steps.length ? `
             <details style="margin-top:8px; border-top:1px solid #e4e4e2; padding-top:6px;">
@@ -1096,20 +1118,28 @@
             </details>
           ` : '';
           return `
-            <div class="shot-bar-wrap">
+            <div class="shot-bar-wrap" data-episode-seed="${ep.seed}" tabindex="-1">
               <div class="mono" style="display:flex; justify-content:space-between; font-size:12px;">
                 <strong>SEED ${ep.seed} · ${ep.python_calls} Python Calls${ep.tokens ? ` · ${ep.tokens} tok` : ''}</strong>
                 <strong style="color:${col};">${ep.passed ? 'PASS' : 'FAIL'}${isTomo ? ` · F=${ep.fidelity.toFixed(4)}` : ''}</strong>
               </div>
-              <div class="shot-track"><div class="shot-used" style="width:${Math.max(barPct, 2)}%; background:${col};"></div></div>
+              ${barPct == null ? '' : `<div class="shot-track"><div class="shot-used" style="width:${barPct}%; background:${col};"></div></div>`}
               <div class="mono" style="font-size:11px; color:var(--muted); display:flex; justify-content:space-between;">
-                <span>${isTomo ? `Shots used: ${ep.shots_used} / 240 (${240 - ep.shots_used} unused)` : `Category: ${(ep.failure_category || ep.reason).replace(/_/g, ' ')}`}</span>
+                <span>${budget ? `Shots used: ${ep.shots_used} / ${budget} (${budget - ep.shots_used} unused)` : `Category: ${(ep.failure_category || ep.reason).replace(/_/g, ' ')}`}</span>
                 <span>${ep.reason}</span>
               </div>
               ${traceHtml}
             </div>
           `;
         }).join('');
+        if (seed !== undefined) {
+          const card = [...visEl.children].find(element => Number(element.dataset.episodeSeed) === seed);
+          if (card) {
+            const details = card.querySelector('details');
+            if (details) details.open = true;
+            card.focus();
+          }
+        }
       }
 
       if (liveRuns.length) {
@@ -1126,8 +1156,8 @@
         const heatEl = document.getElementById('seedHeatmap');
         const heatDet = document.getElementById('heatDetail');
         if (tomoRuns.length) {
-          const seeds = tomoRuns[0].r.episodes.map(e => e.seed);
-          const headRow = `<div class="heat-row"><div class="heat-lbl" style="color:var(--muted);">MODEL (PYTHON-TOOL)</div>${seeds.map(s => `<div class="heat-lbl" style="text-align:center; color:var(--muted);">SEED ${s}</div>`).join('')}</div>`;
+          const seeds = [...new Set(tomoRuns.flatMap(({r}) => r.episodes.map(e => e.seed)))].sort((a, b) => a - b);
+          const headRow = `<div class="heat-row"><div class="heat-lbl" style="color:var(--muted);">MODEL</div>${seeds.map(s => `<div class="heat-lbl" style="text-align:center; color:var(--muted);">SEED ${s}</div>`).join('')}</div>`;
           const bodyRows = tomoRuns.map(({ r, idx }) => {
             const cells = seeds.map(s => {
               const ep = r.episodes.find(e => e.seed === s);
@@ -1137,7 +1167,7 @@
                 : (ep.fidelity >= 0.80 ? '#fef3c7' : (ep.fidelity > 0.2 ? '#fed7aa' : '#fee2e2'));
               const fg = ep.passed ? '#ffffff' : (ep.fidelity > 0.2 ? '#78350f' : '#991b1b');
               const txt = ep.passed ? `✓ ${ep.fidelity.toFixed(2)}` : (ep.fidelity > 0 ? ep.fidelity.toFixed(2) : '0.00');
-              return `<div class="heat-cell" data-ridx="${idx}" data-seed="${s}" style="background:${bg}; color:${fg};">${txt}</div>`;
+              return `<button type="button" class="heat-cell" data-ridx="${idx}" data-seed="${s}" aria-label="${shortModel(r.model)}, seed ${s}, fidelity ${ep.fidelity.toFixed(2)}" style="background:${bg}; color:${fg};">${txt}</button>`;
             }).join('');
             return `<div class="heat-row"><div class="heat-lbl">${shortModel(r.model)}</div>${cells}</div>`;
           }).join('');
@@ -1148,12 +1178,13 @@
               const run = liveRuns[Number(cell.dataset.ridx)];
               const ep = run.episodes.find(e => e.seed === Number(cell.dataset.seed));
               if (!ep) return;
-              heatDet.textContent = `${run.model} · Seed ${ep.seed}: ${ep.passed ? 'PASS' : 'FAIL'} · Fidelity=${ep.fidelity.toFixed(4)} · Shots=${ep.shots_used}/240 · Python=${ep.python_calls} · Tokens=${ep.tokens || 0} · Category=${ep.failure_category} (${ep.reason})`;
+              heatDet.textContent = `${run.model} · Seed ${ep.seed}: ${ep.passed ? 'PASS' : 'FAIL'} · Fidelity=${ep.fidelity.toFixed(4)} · Shots=${ep.shots_used}${shotBudget(run) ? '/' + shotBudget(run) : ''} · Python=${ep.python_calls} · Tokens=${ep.tokens || 0} · Category=${ep.failure_category} (${ep.reason})`;
             };
             cell.addEventListener('pointerenter', showDet);
+            cell.addEventListener('focus', showDet);
             cell.addEventListener('click', () => {
               showDet();
-              renderLiveRun(Number(cell.dataset.ridx));
+              renderLiveRun(Number(cell.dataset.ridx), Number(cell.dataset.seed));
             });
           });
         }
@@ -1186,7 +1217,9 @@
       }
 
       window.addEventListener('resize', () => {
-        drawDualTier(); drawLatency(); drawReplay2D(); drawConvergence(); drawScatter();
+        if (document.getElementById('tab-benchmarks').classList.contains('active')) drawLatency();
+        if (document.getElementById('tab-replay').classList.contains('active')) { drawReplay2D(); drawConvergence(); }
+        if (document.getElementById('tab-traces').classList.contains('active')) drawScatter();
       });
     })();
   </script>

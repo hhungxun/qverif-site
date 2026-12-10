@@ -1,0 +1,29 @@
+{
+  "case_study": "qutip_issue_3024_pr_3027",
+  "upstream_repo": "qutip/qutip",
+  "upstream_issue": "https://github.com/qutip/qutip/issues/3024",
+  "upstream_pr": "https://github.com/qutip/qutip/pull/3027",
+  "upstream_commit": "31923b5e28fe7050c2e0983998afceb5ecde8daf",
+  "qutip_version_tested": "5.3.1",
+  "num_cases": 30,
+  "distinguished": true,
+  "unpatched": {
+    "passed": false,
+    "passed_cases": 0,
+    "total_cases": 30,
+    "pass_rate_pct": 0.0,
+    "failure_breakdown": {
+      "fidelity_exceeds_physical_bound_1.0": 29,
+      "fidelity_asymmetry": 1
+    },
+    "p95_ms": 1.495
+  },
+  "patched": {
+    "passed": true,
+    "passed_cases": 30,
+    "total_cases": 30,
+    "pass_rate_pct": 100.0,
+    "failure_breakdown": {},
+    "p95_ms": 0.739
+  }
+}

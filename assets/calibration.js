@@ -37,9 +37,9 @@
   document.getElementById('liveTag').textContent = `Exploratory Recorded Runs · ${totalEpCount} Scored Episodes`;
   if (acct) {
     document.getElementById('accountingBanner').innerHTML =
-      `<strong>Transparency Disclosure (n=6 exploratory runs):</strong> ` +
+      `<strong>Recorded episode accounting:</strong> ` +
       `${acct.total_non_mock_episodes} non-mock episodes recorded on disk · ` +
-      `${acct.excluded_chat_error_episodes} excluded (>50% upstream API/token-cap errors) · ` +
+      `${acct.excluded_chat_error_episodes} excluded from runs with &gt;50% API or token-cap errors · ` +
       `${acct.scored_displayed_episodes} scored below · ` +
       `Of ${acct.tool_enabled_episodes} tool-enabled episodes, models actually executed Python in <strong>${acct.python_executed_episodes}</strong>.`;
   }
@@ -117,6 +117,22 @@
     };
   }
 
+  function constantGuessRow(environmentId) {
+    const sample = data.environments.find(env => env.id === environmentId)?.constant_guess;
+    if (!sample?.total) return [];
+    const ci = wilson95(sample.passed, sample.total);
+    const result = `${sample.passed}/${sample.total} passed`;
+    return [{
+      name: 'Constant-guess control',
+      sub: `n=${sample.total}`,
+      pct: 100 * sample.passed / sample.total,
+      ci,
+      color: '#71717a',
+      note: `${result} (95% CI [${ci[0].toFixed(0)}%, ${ci[1].toFixed(0)}%])`,
+      detail: `Designated control (${sample.policy}): ${result} on the recorded procedural cases.`,
+    }];
+  }
+
   function renderLeaderboard(filterKey) {
     markSelected(barFilterPills, barFilterPills.find(b => b.dataset.filter === filterKey));
     let rows = [];
@@ -126,53 +142,22 @@
       rows = [
         ...liveTomoRuns.map(makeLiveRow),
         {
-          name: 'Naive Uniform Probing', sub: `240 shots · n=${med.episodes}`, pct: med.uniform_pass_pct, ci: [uLo, uHi],
+          name: 'Naive Uniform Probing', sub: `${med.shots} shots · n=${med.episodes}`, pct: med.uniform_pass_pct, ci: [uLo, uHi],
           color: '#b45309', note: `${med.uniform_pass}/${med.episodes} passed (95% CI [${uLo.toFixed(0)}%, ${uHi.toFixed(0)}%]) — equal blind shots`,
           detail: `Uniform baseline: ${med.uniform_pass}/${med.episodes} (${med.uniform_pass_pct.toFixed(1)}%, Mean F=${med.uniform_mean_f}) — fixed angles waste shots on wide noise directions.`,
         },
         {
-          name: 'Adaptive 2-Stage Physics', sub: `240 shots · n=${med.episodes}`, pct: med.adaptive_pass_pct, ci: [aLo, aHi],
+          name: 'Adaptive 2-Stage Physics', sub: `${med.shots} shots · n=${med.episodes}`, pct: med.adaptive_pass_pct, ci: [aLo, aHi],
           color: '#0f766e', note: `${med.adaptive_pass}/${med.episodes} passed (95% CI [${aLo.toFixed(0)}%, ${aHi.toFixed(0)}%]) — +${(med.adaptive_pass_pct - med.uniform_pass_pct).toFixed(1)} pp lift`,
           detail: `Adaptive 2-stage baseline: ${med.adaptive_pass}/${med.episodes} (${med.adaptive_pass_pct.toFixed(1)}%, Mean F=${med.adaptive_mean_f}) — detects squeezed axis mid-run and concentrates remaining shots.`,
         },
       ];
     } else if (filterKey === 'cat') {
-      rows = [
-        ...liveCatRuns.map(makeLiveRow),
-        {
-          name: 'Constant-Guess Baseline', sub: 'sealed · n=40', pct: 0.0, ci: [0, 8.8],
-          color: '#71717a', note: '0/40 passed — zero shortcut leakage on non-Gaussian Wigner negativity',
-          detail: 'Constant-guess baseline (W=0, purity=0.5): 0/40 passed (0.0%). Grader p99 = 0.10 ms.',
-        },
-        {
-          name: 'Analytical Cat Oracle', sub: 'sealed · n=40', pct: 100.0, ci: [91.2, 100],
-          color: '#0f766e', note: '40/40 passed — cross-verified to 1.3e-15 against 45-dim Fock Kraus simulation',
-          detail: 'Exact analytical non-Gaussian cat oracle: 40/40 passed (100%), max error vs independent Fock space = 1.33e-15.',
-        },
-      ];
+      rows = [...liveCatRuns.map(makeLiveRow), ...constantGuessRow('weyl-wigner-nongaussian-cat')];
     } else if (filterKey === 'qec') {
-      rows = [
-        ...liveQecRuns.map(makeLiveRow),
-        {
-          name: 'Constant Identity Guess', sub: 'sealed · n=40', pct: 0.0, ci: [0, 8.8],
-          color: '#71717a', note: '0/40 passed — exact F_2 syndrome + minimum-weight recovery + logical coset',
-          detail: 'Constant zero-syndrome guess: 0/40 passed (0.0%). Grader p99 = 0.09 ms.',
-        },
-        {
-          name: 'Exact F_2 Algebraic Oracle', sub: 'sealed · n=40', pct: 100.0, ci: [91.2, 100],
-          color: '#0f766e', note: '40/40 passed — independently verified against 2^n x 2^n Pauli matrices',
-          detail: 'Clifford-scrambled [[5,1,3]], [[7,1,3]], [[9,1,3]] QEC oracle: 40/40 passed (100%), zero float ambiguity.',
-        },
-      ];
+      rows = [...liveQecRuns.map(makeLiveRow), ...constantGuessRow('stabilizer-qec-clifford-codes')];
     } else {
-      rows = [
-        {
-          name: 'GPT-6.2 Sol & DeepSeek V4.1', sub: 'convention trap · 0/6', pct: 0.0, ci: [0, 39],
-          color: '#d9381e', note: '0/6 passed — dropped ℏ/2 normalization and returned nats instead of ebits',
-          detail: 'Recorded 2-model convention autopsy: 0/6 passed across seeds 70001–70003 due to ln vs log2 and unphysical ν < 1.',
-        },
-        ...liveRuns.slice().sort((a, b) => b.pass_pct - a.pass_pct).map(makeLiveRow),
-      ];
+      rows = liveRuns.slice().sort((a, b) => b.pass_pct - a.pass_pct).map(makeLiveRow);
     }
 
     barsEl.innerHTML = rows.map((b, i) => `
@@ -326,7 +311,7 @@
     low_fidelity: { label: 'Low State Accuracy (F < 0.93)', color: '#f59e0b' },
     json_parse_failure: { label: 'Broke JSON / Output Format', color: '#d9381e' },
     convention_or_math: { label: 'Math / Unit Convention Error', color: '#991b1b' },
-    under_sampled: { label: 'Stopped Early (0 Shots Used)', color: '#7c3aed' },
+    under_sampled: { label: 'Insufficient Sampling', color: '#7c3aed' },
     other: { label: 'Other Policy Error', color: '#71717a' },
   };
   const catTotals = {};
@@ -394,11 +379,6 @@
 
     const padL = 40, padR = 24, padT = 22, padB = 40;
     const pw = w - padL - padR, ph = h - padT - padB;
-
-    // Learnable RLVR sweet-spot band (10% - 60%)
-    const y60 = padT + ph * (1 - 0.60), y10 = padT + ph * (1 - 0.10);
-    c.fillStyle = 'rgba(15, 118, 110, 0.065)';
-    c.fillRect(padL, y60, pw, y10 - y60);
 
     c.font = '500 11px "Inter", system-ui, sans-serif';
     for (let pct = 0; pct <= 100; pct += 25) {
