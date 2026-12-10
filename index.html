@@ -680,8 +680,8 @@
           </div>
         </div>
         <a href="#capabilities">Capabilities</a>
-        <a href="#evidence">Live Data</a>
-        <a href="#beta">Public Beta</a>
+        <a href="#evidence">Benchmarks</a>
+        <a href="#beta">Pricing</a>
         <a href="reports.html">Reports</a>
         <a href="mailto:heah@qverif.tech?subject=QVerif%20Beta%20Access" class="nav-cta">Contact ↗</a>
       </nav>
@@ -829,10 +829,10 @@
     <!-- INTERACTIVE VISUALIZATIONS -->
     <div class="sec-head" id="evidence">
       <div>
-        <span class="tag" id="liveTag">Exploratory Live Calibration · 66 Scored Episodes</span>
+        <span class="tag" id="liveTag">Exploratory Recorded Runs · 66 Scored Episodes</span>
         <h2>Recorded calibration results</h2>
       </div>
-      <p>Filter benchmarks and inspect Wilson 95% intervals.</p>
+      <p>Inspect per-run sample sizes and Wilson 95% intervals. These exploratory runs are a snapshot of the configurations tested.</p>
     </div>
     <div class="disc-banner" id="accountingBanner">Loading episode accounting...</div>
 
@@ -1024,7 +1024,7 @@
           <div class="proof-card">
             <span class="tag">QuTiP 5.3.1 (#3024)</span>
             <div class="proof-metric">0/30 → <em>30/30</em></div>
-            <p>In the recorded fidelity suite, no cases passed before the upstream fix and all 30 passed after it. <a href="solutions/quantum-labs.html#comparison">See the case study</a>.</p>
+            <p>QVerif reproduced <a href="https://github.com/qutip/qutip/issues/3024">a publicly reported QuTiP bug</a>. In the recorded fidelity suite, 0/30 cases passed before the <a href="https://github.com/qutip/qutip/pull/3027">upstream fix</a> and 30/30 passed after it. <a href="solutions/quantum-labs.html#comparison">See the case study</a>.</p>
           </div>
           <div class="proof-card">
             <span class="tag">Public adaptive tomography</span>
@@ -1471,7 +1471,7 @@
       const liveQecRuns = liveRuns.filter(r => r.env === 'stabilizer-qec').sort((a, b) => b.pass_pct - a.pass_pct);
       const totalEpCount = liveRuns.reduce((s, r) => s + r.total, 0);
       const acct = data.live_eval_accounting;
-      document.getElementById('liveTag').textContent = `Exploratory Live Calibration · ${totalEpCount} Scored Episodes`;
+      document.getElementById('liveTag').textContent = `Exploratory Recorded Runs · ${totalEpCount} Scored Episodes`;
       if (acct) {
         document.getElementById('accountingBanner').innerHTML =
           `<strong>Transparency Disclosure (n=6 exploratory runs):</strong> ` +
@@ -2010,9 +2010,9 @@ def run_solver(task: dict) -> dict:
             {
               label: 'Delivery Bundle',
               foot: 'Generated automatically per customer with unique watermarked salt & SHA-256 checksums.',
-              code: `qverif-0.5.0-acme-labs-both-20261209.tar.gz
+              code: `qverif-example-offline-bundle.tar.gz
 ├── wheels/
-│   ├── qverif-0.5.0-py3-none-any.whl          # Public core + adapters
+│   ├── qverif-1.0.0-py3-none-any.whl          # Public core + adapters
 │   └── qverif_sealed-0.5.0-py3-none-any.whl   # Private licensed mechanisms
 ├── ci/
 │   └── qverif-ci-workflow.yml                 # Drop-in GitHub Actions CI

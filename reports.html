@@ -268,7 +268,7 @@
         <div class="mono" id="report-meta" style="font-size:12px; color:var(--muted);">Loading telemetry...</div>
         <div class="export-btns">
           <a class="exp-btn" href="data/telemetry.json" download="qverif-telemetry.json">Download JSON ↓</a>
-          <button class="exp-btn" id="exportCsvBtn">Export Live CSV ↓</button>
+          <button class="exp-btn" id="exportCsvBtn">Export CSV ↓</button>
         </div>
       </div>
     </div>
@@ -371,8 +371,8 @@
         </div>
 
         <div class="cell">
-          <h2>Live Multi-Model OpenRouter Calibration</h2>
-          <div class="sub">Real execution across frontier labs inside Linux <code>bwrap --unshare-all</code> — select any model run below to inspect per-seed shots, Python calls, and failure taxonomy.</div>
+          <h2>Recorded OpenRouter Calibration</h2>
+          <div class="sub">Exploratory runs recorded with Linux <code>bwrap --unshare-all</code>. Select a run to inspect its sample size, Python calls, and failures.</div>
           <div class="model-pills" id="liveModelPills"></div>
           <div id="liveRunMeta" class="mono" style="font-size:11.5px; color:var(--muted); margin-bottom:6px;"></div>
           <div class="cat-pills" id="liveCatPills"></div>
@@ -382,7 +382,7 @@
 
       <details style="margin-top:20px; border:1px solid var(--line); padding:14px 18px;">
         <summary class="mono" style="cursor:pointer; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;">
-          Expand Raw Graded Tables (All 6 Convention Seeds + Live OpenRouter Runs)
+          Expand Raw Graded Tables (All 6 Convention Seeds + Recorded OpenRouter Runs)
         </summary>
         <div id="rawTables" style="margin-top:16px;"></div>
       </details>
@@ -471,8 +471,9 @@
       const data = window.QVERIF_TELEMETRY;
       if (!data) return;
 
+      const snapshotDate = new Date(data.meta.generated_at_unix * 1000).toISOString().slice(0, 10);
       document.getElementById('report-meta').textContent =
-        `Python ${data.meta.python} (${data.meta.host}) · BLAS=${data.meta.blas_threads}` +
+        `Snapshot ${snapshotDate} (UTC) · Python ${data.meta.python} (${data.meta.host}) · BLAS=${data.meta.blas_threads}` +
         (data.meta.git_sha && data.meta.git_sha !== 'unknown' ? ` · rev ${data.meta.git_sha}` : '');
 
       const tomo = data.environments.find(e => e.id === 'adaptive-gaussian-tomography');
