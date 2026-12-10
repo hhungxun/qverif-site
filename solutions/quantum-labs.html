@@ -99,7 +99,7 @@
         <div class="evidence-figure">
           <div class="fig-cap">
             <strong>qutip/core/metrics.py · qutip==5.3.1 → PR #3027</strong>
-            <span>Live PyPI reproduction</span>
+            <span>Recorded QuTiP CI comparison</span>
           </div>
           <pre class="code-block"><span class="c-dim"># Rank-deficient density matrices (dim ∈ {4,6,8}, rank &lt; dim)</span>
 <span class="diff-del">- eig_vals_non_neg = np.where(eig_vals &gt; 0, eig_vals, 0)</span>
@@ -107,7 +107,7 @@
 
 <span class="c-dim"># Independent SVD oracle (zero QuTiP imports):</span>
 <span class="c-dim">Recorded CI suite · unpatched build</span>
-<span class="c-red">FAIL  0/30 · 29× F &gt; 1.0 (+3.2e-9) · bures_dist = NaN</span>
+<span class="c-red">0/30 passed · 29× F &gt; 1.0 (+3.2e-9) · bures_dist = NaN</span>
 
 <span class="c-dim">Recorded CI suite · patched build</span>
 <span class="c-teal">PASS 30/30 · 0.74 ms p95 · all checks passed</span></pre>
@@ -220,7 +220,7 @@ eig_vals = (sqrtmA * B * sqrtmA).eigenenergies()
 <span class="c-dim">Downstream: bures_dist(rho,rho)=NaN, bures_angle=NaN</span>
 <span class="c-red">GATE FAILED: 0/30 · p95 = 1.50 ms · PR BLOCKED</span></pre>
           <div class="compare-foot">
-            Reproduced live against PyPI <code>qutip==5.3.1</code> across 30 seeded rank-deficient density matrices.
+            Tested against PyPI <code>qutip==5.3.1</code> across 30 seeded rank-deficient density matrices.
           </div>
         </div>
 
