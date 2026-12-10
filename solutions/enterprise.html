@@ -85,8 +85,7 @@
         <h1>Run QVerif inside your own network.</h1>
         <p class="sol-lead">
           No model weights, internal simulator code, or defect histories leave your perimeter. The offline trial
-          bundle ships as a watermarked <code>.tar.gz</code> with separate public and sealed wheels, a bundle-native
-          <code>Dockerfile</code>, and a <code>manifest.sha256</code> checksum file.
+          includes one compiled sealed environment and a signed, time-limited offline key. The paid lab licence includes all four sealed environments. The current build targets Linux x86-64 and CPython 3.13.
         </p>
         <div class="hero-btns">
           <a class="btn-primary" href="mailto:heah@qverif.tech?subject=QVerif%20Offline%20Enterprise%20Trial">Request an offline trial →</a>
@@ -100,15 +99,11 @@
             <strong>What ships in the trial bundle</strong>
             <span>Zero outbound network calls</span>
           </div>
-          <pre class="code-block">qverif-customer-&lt;org&gt;-v&lt;version&gt;.tar.gz
-├── wheels/
-│   ├── qverif-&lt;version&gt;-py3-none-any.whl
-│   └── qverif_sealed-&lt;version&gt;-py3-none-any.whl
-├── Dockerfile            <span class="c-dim"># offline install + bwrap</span>
-├── customer_config.json  <span class="c-dim"># private SHA-256 salt</span>
-├── qa_certificate.json   <span class="c-dim"># 0/560 + p99 timings</span>
-├── HANDOFF.md            <span class="c-dim"># air-gapped quickstart</span>
-└── <span class="c-teal">manifest.sha256</span>       <span class="c-dim"># integrity verification</span></pre>
+          <pre class="code-block">wheels/
+├── qverif-1.1.0-cp313-…whl
+└── qverif_sealed_trial-1.1.0-cp313-…whl
+license.key              <span class="c-dim"># signed offline trial licence</span>
+manifest.sha256          <span class="c-dim"># integrity verification</span></pre>
           <div class="fig-foot">
             <span>Masked in <code>bwrap --unshare-all</code></span>
             <span class="ok">RLIMIT_CPU · RLIMIT_AS · RLIMIT_NPROC=32</span>
@@ -158,51 +153,11 @@
       </div>
     </section>
 
-    <!-- COMPARISON TABLE -->
     <section class="sec">
       <div class="sec-head">
-        <h2>Public Core vs. Founding Beta &amp; Enterprise</h2>
-        <p class="sec-sub">
-          Start with Public Core ($0), run a discounted $1,500 Founding Beta Pilot, or scope an annual enterprise refresh.
-        </p>
-      </div>
-      <div class="matrix-wrap">
-        <table class="matrix">
-          <thead>
-            <tr>
-              <th>Capability</th>
-              <th>Public Core ($0 Beta)</th>
-              <th class="qv-col">Founding Beta / Enterprise</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Environments</strong></td>
-              <td>2 public environments (Adaptive Gaussian Tomography, 5-Observable Gaussian Circuit)</td>
-              <td class="qv-col">All 6 mechanisms (+ sealed Weyl–Wigner Cat, Lindblad Symmetry, Stabilizer QEC, CTQW)</td>
-            </tr>
-            <tr>
-              <td><strong>Historical-defect CI gate</strong></td>
-              <td>Blinded demo fixture + <code>--suite fidelity</code></td>
-              <td class="qv-col">Built around your real historical defects + known-good builds</td>
-            </tr>
-            <tr>
-              <td><strong>Delivery format</strong></td>
-              <td>Standard Python wheel / sdist</td>
-              <td class="qv-col">Offline <code>.tar.gz</code> bundle + bundle-native Dockerfile + <code>manifest.sha256</code></td>
-            </tr>
-            <tr>
-              <td><strong>Seed isolation</strong></td>
-              <td>Default public salt</td>
-              <td class="qv-col">Private per-organization SHA-256 salt + isolated held-out splits</td>
-            </tr>
-            <tr>
-              <td><strong>Pricing</strong></td>
-              <td>$0 during Beta</td>
-              <td class="qv-col">$1,500 Founding Beta Pilot (first 5 teams) · Custom annual refresh</td>
-            </tr>
-          </tbody>
-        </table>
+        <h2>Choose your offline environment licence</h2>
+        <p class="sec-sub">The free trial includes one quantum-walk environment. The paid lab licence includes quantum walk, Lindblad symmetry, Weyl–Wigner phase space, and stabilizer QEC. Pricing and support are agreed per lab.</p>
+        <p><a href="../#beta">See the verification and environment plans</a></p>
       </div>
     </section>
 

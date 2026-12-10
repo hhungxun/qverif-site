@@ -147,6 +147,18 @@
       });
     }
 
+    document.querySelectorAll("a[data-stripe-plan]").forEach(function (link) {
+      if (window.qverifCampaignRef) {
+        var url = new URL(link.href);
+        url.searchParams.set("client_reference_id", window.qverifCampaignRef);
+        link.href = url.toString();
+      }
+      link.addEventListener("click", function () {
+        var plan = link.dataset.stripePlan;
+        track("stripe_checkout_click", { plan: plan, amount_usd: plan === "pro-yearly" ? 390 : 39 });
+      });
+    });
+
     // Technical evaluation funnel
     document.querySelectorAll("a[data-qverif-event]").forEach(function (link) {
       if (link.protocol === "mailto:" && link.dataset.qverifEvent === "evaluation_request_click" && window.qverifCampaignRef) {

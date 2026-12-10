@@ -396,6 +396,11 @@
 
     /* Pricing & Checkout Modal */
     .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); background: #fff; }
+    .price-grid-labs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plan-group-title { margin: 28px 0 12px; font-size: 18px; }
+    .plan-link { display: block; text-decoration: none; text-align: center; }
+    .plan-actions { display: grid; gap: 8px; }
+    .binary-install-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
     .price-card { padding: clamp(22px, 2.6vw, 34px); border-right: 1px solid var(--line); display: flex; flex-direction: column; }
     .price-card:last-child { border-right: 0; }
     .price-card.featured { background: #0b0d10; color: #f4f4f5; }
@@ -785,59 +790,74 @@
       </div>
     </section>
 
-    <!-- PUBLIC BETA & FOUNDING BETA PRICING (10/10 PAYWALL STRUCTURE) -->
     <div class="sec-head" id="beta">
       <div>
         <span class="tag">Evaluation and pricing</span>
-        <h2>Catch silent physics bugs before they merge.</h2>
+        <h2>Physics verification and sealed environments</h2>
       </div>
-      <p>
-        Verify QVerif on your own blinded defect for $0 first. The four-week Founding Beta Pilot costs $1,500 once. Scope and delivery timing are agreed before work begins.
-      </p>
+      <p>Choose verification tools for individuals and teams, or a separate offline environment licence for AI labs.</p>
     </div>
 
-    <section aria-label="Beta access and Founding Beta pricing">
+    <section aria-label="QVerif plans">
+      <h3 class="plan-group-title">Physics verification</h3>
       <div class="price-grid">
         <div class="price-card">
-          <span class="tag">Available Now · MIT Public Core</span>
-          <h3>Public Core + Blinded Proof</h3>
-          <div class="price-num">$0 <small>MIT-licensed on PyPI</small></div>
-          <p class="p-sub">Install the public package or request a free check on one historical defect.</p>
+          <span class="tag">Public Core</span>
+          <h3>Physics Free</h3>
+          <div class="price-num">$0</div>
+          <p class="p-sub">Try the compiled binary without a key. Linux x86-64 and CPython 3.13.</p>
           <ul class="p-list">
-            <li><strong>1-line pytest checks:</strong> Density matrices, CPTP channels &amp; Heisenberg gates</li>
-            <li><strong>Auto <code>repro.py</code> shrinking:</strong> Minimal runnable witnesses for GitHub Issues</li>
-            <li><strong>1 Free Blinded Check:</strong> Prove separation on your own defective build</li>
-            <li><strong>2 Public RLVR Envs:</strong> Gaussian tomography &amp; 5-observable circuit</li>
+            <li>Fuzz up to 30 cases per run</li>
+            <li>Pytest checks and public demos</li>
+            <li>Earlier MIT release remains on <a href="https://pypi.org/project/qverif/1.0.0/">PyPI</a></li>
           </ul>
-          <button class="price-btn" data-plan="public-core">Start $0 Blinded Proof →</button>
+          <a class="price-btn plan-link" href="downloads/qverif-1.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl" download>Download Free binary</a>
+          <p class="binary-install-note">Install with <code>python3.13 -m pip install ./qverif-1.1.0-*.whl</code>. <a href="downloads/qverif-1.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.sha256">SHA-256</a></p>
         </div>
-
         <div class="price-card featured">
-          <span class="tag">Founding Beta</span>
-          <h3>4-Week Founding Beta Pilot</h3>
-          <div class="price-num">$1,500 <small>one-time · 4 weeks</small></div>
-          <p class="p-sub">Choose a CI integration or a sealed physics evaluation pack. No automatic renewal.</p>
+          <span class="tag">Individual licence</span>
+          <h3>Physics Pro</h3>
+          <div class="price-num">$39 <small>monthly · $390 yearly</small></div>
+          <p class="p-sub">Compiled wheel and signed offline licence for one developer. Linux x86-64 and CPython 3.13.</p>
           <ul class="p-list">
-            <li><strong>Block silent PR bugs:</strong> Custom <code>qverif-ci</code> gate for up to 3 real defects</li>
-            <li><strong>4 Sealed RLVR Suites:</strong> Quantum Walk, Lindblad, Weyl–Wigner &amp; QEC</li>
-            <li><strong>100% offline delivery:</strong> Private SHA-256 salt, wheel &amp; <code>Dockerfile.sandbox</code></li>
-            <li><strong>Direct founder support:</strong> Direct support throughout the four-week pilot</li>
+            <li>Fuzz beyond the 30-case limit of the unlicensed binary</li>
+            <li>Runnable reproducer exports and CI reports</li>
+            <li>Historical-defect registry and paid updates</li>
           </ul>
-          <button class="price-btn" data-plan="founding-pilot">Reserve Founding Pilot — $1,500 →</button>
+          <div class="plan-actions">
+            <a class="price-btn plan-link" href="https://buy.stripe.com/cNieVdb457zl9EWbWBeUU01" data-stripe-plan="pro-monthly">Subscribe monthly · $39</a>
+            <a class="price-btn plan-link" href="https://buy.stripe.com/3cIaEX4FH8Dp04m6CheUU02" data-stripe-plan="pro-yearly">Subscribe yearly · $390</a>
+          </div>
         </div>
-
         <div class="price-card">
-          <span class="tag">Annual Retainer · Custom Scope</span>
-          <h3>Enterprise &amp; Quarterly Refresh</h3>
-          <div class="price-num">Custom <small>/ annual contract</small></div>
-          <p class="p-sub">Private physics evaluations and custom verification for your team.</p>
+          <span class="tag">Team evaluation</span>
+          <h3>Physics Pilot</h3>
+          <div class="price-num">$1,500 <small>one-time · 4 weeks</small></div>
+          <p class="p-sub">Agree on the scope first, then evaluate QVerif against your team's historical defects.</p>
           <ul class="p-list">
-            <li><strong>Quarterly fresh mechanisms:</strong> New physics benchmarks every 90 days</li>
-            <li><strong>Exclusive IP option:</strong> Private mechanisms never licensed elsewhere</li>
-            <li><strong>Air-gapped governance:</strong> Zero outbound network calls &amp; standard MSA</li>
-            <li><strong>Custom solver hooks:</strong> QuTiP, MrMustard, Stim, JAX or internal C++</li>
+            <li>Team offline licence for the four-week pilot</li>
+            <li>CI integration and a written evaluation report</li>
+            <li>Start with one blinded example for free</li>
           </ul>
-          <button class="price-btn" data-plan="enterprise">Contact for Enterprise →</button>
+          <button class="price-btn" data-plan="founding-pilot">Review pilot checkout</button>
+        </div>
+      </div>
+
+      <h3 class="plan-group-title">Sealed environments</h3>
+      <div class="price-grid price-grid-labs">
+        <div class="price-card">
+          <span class="tag">Evaluation by request</span>
+          <h3>Environments Trial</h3>
+          <div class="price-num">$0</div>
+          <p class="p-sub">Try one sealed quantum-walk environment with a time-limited offline licence.</p>
+          <a class="price-btn plan-link" href="mailto:heah@qverif.tech?subject=QVerif%20Environments%20Trial">Request a trial</a>
+        </div>
+        <div class="price-card">
+          <span class="tag">Lab licence</span>
+          <h3>Environments Licence</h3>
+          <div class="price-num">Custom</div>
+          <p class="p-sub">All four sealed mechanisms in compiled wheels. Agree on access, updates, and support for your lab.</p>
+          <a class="price-btn plan-link" href="mailto:heah@qverif.tech?subject=QVerif%20Environments%20Licence">Discuss lab pricing</a>
         </div>
       </div>
 
@@ -878,12 +898,12 @@
             <p>You pay <strong>$0</strong>. Start with the free blinded check first—send one historical defective build and one known-good build (blinded). Only proceed to the $1,500 Founding Beta Pilot if QVerif cleanly separates them.</p>
           </details>
           <details>
-            <summary>Is the $1,500 Founding Beta Pilot a recurring subscription?</summary>
-            <p>No. It is a <strong>one-time $1,500 payment</strong> covering the full 4-week pilot. There is no automatic renewal and no surprise billing.</p>
+            <summary>How are Pro subscriptions and pilots billed?</summary>
+            <p>Pro renews monthly or yearly through Stripe. The <strong>$1,500 Physics Pilot</strong> covers four weeks and has no automatic renewal.</p>
           </details>
           <details>
             <summary>Can we run QVerif completely offline / air-gapped?</summary>
-            <p>Yes. Paid pilots ship as watermarked local wheels, a per-organization SHA-256 salt, <code>Dockerfile.sandbox</code>, and a verified <code>manifest.sha256</code>. Zero code, weights, or telemetry ever leave your network.</p>
+            <p>Yes. Install the compiled wheel on a supported machine, then run <code>qverif-license install license.key</code>. It verifies the signature and expiry locally. For Pro, we use your Stripe checkout email to arrange delivery of the wheel and key.</p>
           </details>
           <details>
             <summary>How fast does it plug into our existing pytest or GitHub Actions CI?</summary>
@@ -913,14 +933,13 @@
     <div class="modal-backdrop" id="payModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-box">
         <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-        <span class="tag" id="modalKicker">QVerif Beta Checkout · No Auto-Renewal</span>
+        <span class="tag" id="modalKicker">Physics Pilot · No Auto-Renewal</span>
         <h3 id="modalTitle">Start with QVerif</h3>
         <div class="m-field">
           <label for="mPlan">Plan</label>
           <select id="mPlan">
             <option value="public-core" selected>Public Core + 1 Free Blinded Check ($0 — Beta)</option>
-            <option value="founding-pilot">Founding Beta Pilot ($1,500 one-time)</option>
-            <option value="enterprise">Enterprise &amp; Quarterly Refresh (Custom)</option>
+            <option value="founding-pilot">Physics Pilot ($1,500 one-time)</option>
           </select>
         </div>
         <div class="m-field" id="mPayMethodWrap" style="display:none;">
@@ -930,14 +949,6 @@
             <button type="button" class="m-method" data-method="invoice">USD Wire / ACH</button>
             <button type="button" class="m-method" data-method="blinded-first">$0 Proof First</button>
           </div>
-        </div>
-        <div class="m-field">
-          <label for="mTrack">Primary Track</label>
-          <select id="mTrack">
-            <option value="Track B: Quantum / Photonics Software CI (Blinded Defect Check)">Track B: Quantum / Photonics Software CI (Blinded Defect Check)</option>
-            <option value="Track A: AI Post-Training / RLVR &amp; Evals (Public + Sealed Mechanisms)">Track A: AI Post-Training / RLVR &amp; Evals (Public + Sealed Mechanisms)</option>
-            <option value="Both Tracks (RLVR + CI Gate)">Both Tracks (RLVR + CI Gate)</option>
-          </select>
         </div>
         <div class="m-field">
           <label for="mCompany">Company / Lab / Research Group</label>
@@ -1483,7 +1494,6 @@ Track B (Quantum / Photonics Software CI):
       const mPlan = document.getElementById('mPlan');
       const mPayMethodWrap = document.getElementById('mPayMethodWrap');
       const mPayMethodBtns = [...document.querySelectorAll('#mPayMethods .m-method')];
-      const mTrack = document.getElementById('mTrack');
       const mCompany = document.getElementById('mCompany');
       const mEmail = document.getElementById('mEmail');
       const mSummary = document.getElementById('mSummary');
@@ -1507,7 +1517,6 @@ Track B (Quantum / Photonics Software CI):
         const lines = [
           `Plan: ${planText}`,
           ...(isPaidPilot ? [`Payment: ${methodLabel}`] : []),
-          `Track: ${mTrack.value}`,
           `Org: ${comp} (${em})`,
         ];
         mSummary.textContent = lines.join('\n');
@@ -1580,7 +1589,7 @@ Track B (Quantum / Photonics Software CI):
       });
       document.getElementById('modalClose').onclick = closePayModal;
       payModal.addEventListener('click', e => { if (e.target === payModal) closePayModal(); });
-      [mPlan, mTrack, mCompany, mEmail].forEach(el => el.addEventListener('input', updateOrderSummary));
+      [mPlan, mCompany, mEmail].forEach(el => el.addEventListener('input', updateOrderSummary));
 
       mProceedBtn.onclick = () => {
         if (mPlan.value === 'founding-pilot' && payMethod === 'card' && QVERIF_PAYMENT_LINKS.foundingPilot) {
