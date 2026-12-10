@@ -289,7 +289,7 @@ table.matrix th.qv-col { background: var(--dark); color: #fff; }
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
 }
 .sol-link-card {
-  border-top: 1px solid var(--line); background: #fff; padding: 16px 4px;
+  border-top: 1px solid var(--line); background: #fff; padding: 16px;
   text-decoration: none; transition: border-color .15s;
   display: flex; flex-direction: column; gap: 4px; min-width: 0;
 }
