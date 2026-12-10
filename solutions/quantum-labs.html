@@ -62,7 +62,7 @@
         </div>
         <a href="../#capabilities">Capabilities</a>
         <a href="../#evidence">Benchmarks</a>
-        <a href="../#beta">Beta</a>
+        <a href="../#beta">Pricing</a>
         <a href="../reports.html">Reports</a>
         <a href="mailto:heah@qverif.tech?subject=QVerif%20Blinded%20Defect%20Check" class="nav-cta">Contact ↗</a>
       </nav>
@@ -332,35 +332,35 @@ def test_shor_decode():
           <thead>
             <tr>
               <th>Dimension</th>
+              <th class="qv-col">QVerif v1.0.0</th>
               <th>Standard pytest</th>
               <th>Manual PR review</th>
-              <th class="qv-col">QVerif v1.0.0</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Math independence</strong></td>
+              <td class="qv-col">Zero shared imports; independent numerical &amp; algebraic oracles</td>
               <td>Often imports simulator helpers</td>
               <td>Independent, slow under load</td>
-              <td class="qv-col">Zero shared imports; independent numerical &amp; algebraic oracles</td>
             </tr>
             <tr>
               <td><strong>Convention coverage</strong></td>
+              <td class="qv-col">Randomized <code>ℏ ∈ {1,2}</code>, <code>xp/xxpp</code>, and Clifford-scrambled bases</td>
               <td>Usually hardcoded to 1 convention</td>
               <td>Easy to miss sign/ordering flips</td>
-              <td class="qv-col">Randomized <code>ℏ ∈ {1,2}</code>, <code>xp/xxpp</code>, and Clifford-scrambled bases</td>
             </tr>
             <tr>
               <td><strong>Physical equivalence</strong></td>
+              <td class="qv-col">Accepts equivalent physical solutions (degenerate QEC, Lindblad manifolds)</td>
               <td>Exact array or string equality</td>
               <td>Manual judgment, doesn’t scale</td>
-              <td class="qv-col">Accepts equivalent physical solutions (degenerate QEC, Lindblad manifolds)</td>
             </tr>
             <tr>
               <td><strong>CI runtime</strong></td>
+              <td class="qv-col"><code>0.05 – 0.80 ms</code> p99 warm grading; JUnit XML + PR Markdown</td>
               <td>Fast, shallow</td>
               <td>Hours to days per PR</td>
-              <td class="qv-col"><code>0.05 – 0.80 ms</code> p99 warm grading; JUnit XML + PR Markdown</td>
             </tr>
           </tbody>
         </table>

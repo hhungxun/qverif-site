@@ -7,6 +7,7 @@
  *   - comparison_tab_click (e.g. QuTiP 5.3.1 #3024)
  *   - checkout_modal_open (plan)
  *   - stripe_checkout_click ($1,500 Founding Beta Pilot)
+ *   - checkout_email_draft_open (email draft, not a sent request)
  *   - case_study_click / quickstart_click / defect_check_click / evaluation_request_click
  *   - contact_email_click / report_export_click
  *
@@ -63,6 +64,12 @@
       if (saved) utm = JSON.parse(saved);
     }
   } catch (_) {}
+
+  // Only public campaign slugs go into Stripe and outgoing email drafts.
+  var campaignParts = [utm.utm_source, utm.utm_campaign, utm.utm_content].filter(function (value) {
+    return typeof value === "string" && /^[a-zA-Z0-9_-]{1,64}$/.test(value);
+  });
+  window.qverifCampaignRef = campaignParts.join("--");
 
   window.__qverifEvents = window.__qverifEvents || [];
 
@@ -142,6 +149,14 @@
 
     // Technical evaluation funnel
     document.querySelectorAll("a[data-qverif-event]").forEach(function (link) {
+      if (link.protocol === "mailto:" && link.dataset.qverifEvent === "evaluation_request_click" && window.qverifCampaignRef) {
+        var url = new URL(link.href);
+        var body = url.searchParams.get("body") || "";
+        var subject = url.searchParams.get("subject") || "";
+        // Encode spaces as %20 for mail clients that do not decode "+" in mailto fields.
+        link.href = "mailto:" + url.pathname + "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(body + "\n\nCampaign reference: " + window.qverifCampaignRef);
+      }
       link.addEventListener("click", function () {
         track(link.dataset.qverifEvent, {
           placement: link.dataset.qverifPlacement,

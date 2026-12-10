@@ -642,12 +642,16 @@
       .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .kpi-cell { border-bottom: 1px solid var(--line); }
     }
-    @media (max-width: 600px) {
+    #capabilities, #evidence, #beta, #demo { scroll-margin-top: 110px; }
+    @media (max-width: 640px) {
       .sandbox-bar { grid-template-columns: 1fr; }
       .sb-ctl { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 16px; }
       .kpi-strip, .cap-grid { grid-template-columns: minmax(0, 1fr); }
-      .header-inner { align-items: flex-start; gap: 8px; }
-      nav { width: 100%; gap: 8px 16px; }
+      .header-inner { padding-block: 8px; gap: 4px; }
+      nav { width: 100%; justify-content: space-between; gap: 4px; }
+      nav > a, .nav-drop-btn { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; }
+      nav > a[href="#capabilities"], nav > a[href="reports.html"] { display: none; }
+      #capabilities, #evidence, #beta, #demo { scroll-margin-top: 120px; }
       .nav-drop-menu { left: 0; width: min(320px, calc(100vw - 40px)); }
     }
   </style>
@@ -2200,16 +2204,20 @@ Track B (Quantum / Photonics Software CI):
         if (mPlan.value === 'founding-pilot' && payMethod === 'card' && QVERIF_PAYMENT_LINKS.foundingPilot) {
           const url = new URL(QVERIF_PAYMENT_LINKS.foundingPilot);
           if (mEmail.value.trim()) url.searchParams.set('prefilled_email', mEmail.value.trim());
+          const campaign = window.qverifCampaignRef;
+          if (campaign) url.searchParams.set('client_reference_id', campaign);
           window.open(url.toString(), '_blank', 'noopener');
           return;
         }
         const subj = encodeURIComponent(`QVerif — ${mPlan.options[mPlan.selectedIndex].text}`);
         const nextStep = mPlan.value === 'public-core'
-          ? 'I’d like a free blinded defect check. Please let me know how to share a public issue or a minimal example.'
+          ? 'I’d like a free blinded defect check. Public issue link or minimal example:'
           : (mPlan.value === 'founding-pilot'
             ? 'Please send the pilot scope and invoice details.'
             : 'I’d like to discuss our enterprise requirements.');
-        const body = encodeURIComponent(`Hi Heah,\n\n${nextStep}\n\n${mSummary.textContent}\n`);
+        const campaign = window.qverifCampaignRef;
+        const reference = campaign ? `\nCampaign reference: ${campaign}\n` : '';
+        const body = encodeURIComponent(`Hi Heah,\n\n${nextStep}\n\n${mSummary.textContent}\n${reference}`);
         window.location.href = `mailto:heah@qverif.tech?subject=${subj}&body=${body}`;
       };
 
