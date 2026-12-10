@@ -119,7 +119,7 @@
       });
     });
 
-    // 5. Pricing / Beta checkout modal & Stripe conversion
+    // 5. Pricing and payment handoffs
     document.querySelectorAll("[data-plan]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         track("checkout_modal_open", { plan: btn.getAttribute("data-plan") || "" });
@@ -131,11 +131,11 @@
         var planEl = document.getElementById("mPlan");
         var activeMethod = document.querySelector("#mPayMethods .m-method.active");
         var plan = planEl ? planEl.value : "";
-        var method = activeMethod ? activeMethod.getAttribute("data-method") : "email";
+        var method = plan === "founding-pilot" && activeMethod ? activeMethod.getAttribute("data-method") : "email";
         if (plan === "founding-pilot" && method === "card") {
           track("stripe_checkout_click", { plan: plan, amount_usd: 1500 });
         } else {
-          track("checkout_request_submit", { plan: plan, method: method });
+          track("checkout_email_draft_open", { plan: plan, method: method });
         }
       });
     }

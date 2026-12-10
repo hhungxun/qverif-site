@@ -701,7 +701,7 @@
         </div>
         <div class="hero-btns">
           <a class="btn-primary" href="solutions/quantum-labs.html#qutip-quickstart" data-qverif-event="case_study_click" data-qverif-placement="homepage_hero">Run the QuTiP example</a>
-          <a href="#beta">See pilot options</a>
+          <a href="solutions/quantum-labs.html#defect-check" data-qverif-event="defect_check_click" data-qverif-placement="homepage_hero">Request a free defect check</a>
         </div>
       </div>
 
@@ -2116,7 +2116,7 @@ Track B (Quantum / Photonics Software CI):
 
         const methodLabel = payMethod === 'card'
           ? 'Card / Apple Pay (Stripe)'
-          : (payMethod === 'invoice' ? 'USD Wire / ACH Invoice (Wise Business)' : '$0 Blinded Proof First');
+          : 'USD Wire / ACH Invoice (Wise Business)';
 
         const lines = [
           `Plan: ${planText}`,
@@ -2137,12 +2137,9 @@ Track B (Quantum / Photonics Software CI):
         } else if (isPaidPilot && payMethod === 'invoice') {
           mProceedBtn.textContent = 'Request $1,500 USD Invoice (ACH / Wire) →';
           if (mReassure) mReassure.textContent = 'Opens an email draft to request an invoice. No payment is taken here.';
-        } else if (isPaidPilot && payMethod === 'blinded-first') {
-          mProceedBtn.textContent = 'Start $0 Blinded Proof First →';
-          if (mReassure) mReassure.textContent = 'Opens an email draft to request a free blinded check.';
         } else {
           mProceedBtn.textContent = 'Open email draft →';
-          if (mReassure) mReassure.textContent = isPaidPilot || plan === 'public-core'
+          if (mReassure) mReassure.textContent = plan === 'public-core'
             ? 'Opens an email draft to request a free check.'
             : 'Opens an email draft to discuss your enterprise requirements.';
         }
@@ -2183,9 +2180,12 @@ Track B (Quantum / Photonics Software CI):
 
       mPayMethodBtns.forEach(btn => {
         btn.onclick = () => {
-          payMethod = btn.dataset.method || 'card';
-          mPayMethodBtns.forEach(b => b.classList.toggle('active', b === btn));
+          const requestFreeCheck = btn.dataset.method === 'blinded-first';
+          if (requestFreeCheck) mPlan.value = 'public-core';
+          payMethod = requestFreeCheck ? 'card' : btn.dataset.method;
+          mPayMethodBtns.forEach(b => b.classList.toggle('active', b.dataset.method === payMethod));
           updateOrderSummary();
+          if (requestFreeCheck) mPlan.focus();
         };
       });
 
@@ -2204,9 +2204,12 @@ Track B (Quantum / Photonics Software CI):
           return;
         }
         const subj = encodeURIComponent(`QVerif — ${mPlan.options[mPlan.selectedIndex].text}`);
-        const body = encodeURIComponent(
-          `Hi Heah,\n\nOrder / Beta request:\n\n${mSummary.textContent}\n\nPlease send next steps / payment link.\n`
-        );
+        const nextStep = mPlan.value === 'public-core'
+          ? 'I’d like a free blinded defect check. Please let me know how to share a public issue or a minimal example.'
+          : (mPlan.value === 'founding-pilot'
+            ? 'Please send the pilot scope and invoice details.'
+            : 'I’d like to discuss our enterprise requirements.');
+        const body = encodeURIComponent(`Hi Heah,\n\n${nextStep}\n\n${mSummary.textContent}\n`);
         window.location.href = `mailto:heah@qverif.tech?subject=${subj}&body=${body}`;
       };
 
