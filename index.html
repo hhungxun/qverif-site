@@ -397,6 +397,18 @@
     /* Pricing & Checkout Modal */
     .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); background: #fff; }
     .price-grid-labs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plan-comparison { margin-top: 24px; overflow-x: auto; }
+    .plan-comparison table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+    .plan-comparison caption { text-align: left; font-weight: 750; font-size: 18px; margin-bottom: 12px; }
+    .plan-comparison th, .plan-comparison td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    .plan-comparison tr > :nth-child(3) { background: var(--subtle); }
+    .plan-comparison thead tr > :nth-child(3) { border-top: 2px solid var(--red); }
+    .plan-comparison .pro-price { display: block; margin-top: 4px; font-weight: 800; }
+    .plan-comparison .plan-link { display: inline-block; margin-top: 8px; }
+    @media (max-width: 540px) {
+      .plan-comparison table { font-size: 12px; }
+      .plan-comparison th, .plan-comparison td { padding: 9px 6px; }
+    }
     .plan-group-title { margin: 28px 0 12px; font-size: 18px; }
     .plan-link { display: block; text-decoration: none; text-align: center; }
     .plan-actions { display: grid; gap: 8px; }
@@ -862,6 +874,36 @@
           </ul>
           <button class="price-btn" data-plan="founding-pilot">Review pilot checkout</button>
         </div>
+      </div>
+
+      <div class="plan-comparison">
+        <table>
+          <caption>Compare physics verification plans</caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Free</th>
+              <th scope="col">Pro<span class="pro-price">$39/month</span></th>
+              <th scope="col">Pilot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Price</th><td>$0</td><td>$39 monthly or $390 yearly</td><td>$1,500 for four weeks</td></tr>
+            <tr><th scope="row">Best for</th><td>Trying the checks</td><td>One developer running regular CI</td><td>A scoped team evaluation</td></tr>
+            <tr><th scope="row">Fuzz cases per run</th><td>Up to 30</td><td>Unlimited</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Runnable reproducers and CI reports</th><td>—</td><td>Included</td><td>Included</td></tr>
+            <tr><th scope="row">Offline access</th><td>No key required</td><td>Signed licence for one developer</td><td>Signed team licence for four weeks</td></tr>
+            <tr><th scope="row">Guided CI integration and written evaluation</th><td>—</td><td>—</td><td>Included</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td></td>
+              <td></td>
+              <td><a class="plan-link" href="https://buy.stripe.com/cNieVdb457zl9EWbWBeUU01" data-stripe-plan="pro-monthly">Get Pro for $39/month</a></td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
       </div>
 
       <h3 class="plan-group-title">Sealed environments</h3>
