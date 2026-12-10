@@ -90,8 +90,8 @@
         </p>
         <p class="sol-lead">Install with <code>pip install qverif</code>. Use <code>qverif.testing</code> assertions in pytest and export results with <code>pytest --qverif-report=report.json</code>.</p>
         <div class="hero-btns">
-          <a class="btn-primary" href="mailto:heah@qverif.tech?subject=QVerif%20Blinded%20Defect%20Check%20(Quantum%20Lab)">Send one blinded defect →</a>
-          <a class="btn-secondary" href="#comparison">See the test results</a>
+          <a class="btn-primary" href="#qutip-quickstart" data-qverif-event="quickstart_click" data-qverif-placement="quantum_labs_hero">Run the QuTiP example</a>
+          <a class="btn-secondary" href="#defect-check" data-qverif-event="defect_check_click" data-qverif-placement="quantum_labs_hero">Request a free defect check</a>
         </div>
       </div>
 
@@ -106,16 +106,40 @@
 <span class="diff-add">+ eig_vals_non_neg = np.where(eig_vals &gt; settings.core["atol"], eig_vals, 0)</span>
 
 <span class="c-dim"># Independent SVD oracle (zero QuTiP imports):</span>
-$ qverif-ci --suite fidelity --solver qutip==5.3.1 --cases 30
+<span class="c-dim">Recorded CI suite · unpatched build</span>
 <span class="c-red">FAIL  0/30 · 29× F &gt; 1.0 (+3.2e-9) · bures_dist = NaN</span>
 
-$ qverif-ci --suite fidelity --solver qutip_pr3027 --cases 30
-<span class="c-teal">PASS 30/30 · 0.74 ms p95 · all invariants exact</span></pre>
+<span class="c-dim">Recorded CI suite · patched build</span>
+<span class="c-teal">PASS 30/30 · 0.74 ms p95 · all checks passed</span></pre>
           <div class="fig-foot">
             <span class="bad">Unpatched 5.3.1: 0/30</span>
             <span class="ok">Patched PR #3027: 30/30 (0.74 ms p95)</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="sec" id="qutip-quickstart">
+      <div class="sec-head">
+        <h2>Run the QuTiP example</h2>
+        <p>Use Python 3.13 for the published QuTiP wheel. Run this block in an empty folder in a POSIX shell to install QVerif and test the unpatched QuTiP build.</p>
+      </div>
+      <pre class="code-block" id="qutip-install-and-run"><code>python3.13 -m venv .venv
+.venv/bin/python -m pip install "qverif==1.0.0" "qutip==5.3.1"
+cat &gt; qutip_demo.py &lt;&lt;'PY'
+from qutip import Qobj, fidelity as qutip_fidelity
+
+def fidelity(rho, sigma):
+    return float(qutip_fidelity(Qobj(rho), Qobj(sigma)))
+PY
+.venv/bin/python -m qverif.ci --fuzz qutip_demo:fidelity --cases 30 --emit-repro ./repro</code></pre>
+      <p>Expect <strong>FUZZ FAIL</strong> and exit status 1. Counts and latency can vary by environment.
+        This local fuzz run is separate from the recorded 30-case CI comparison below.</p>
+      <p>Replay the failure with <code>PYTHONPATH=. .venv/bin/python repro/repro.py</code>.
+        QVerif saves the failing input in <code>repro/witness.json</code>.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#defect-check" data-qverif-event="defect_check_click" data-qverif-placement="quantum_labs_quickstart">Request a free defect check</a>
+        <a class="btn-secondary" href="#comparison">See the recorded CI results</a>
       </div>
     </section>
 
@@ -190,7 +214,7 @@ eig_vals = (sqrtmA * B * sqrtmA).eigenenergies()
 <span class="diff-del">- eig_vals_non_neg = np.where(eig_vals &gt; 0, eig_vals, 0)</span>
 <span class="c-amber"># ~1e-16 noise survives -&gt; sqrt(1e-16) adds +1e-8 -&gt; F &gt; 1.0</span>
 
-$ qverif-ci --suite fidelity --solver qutip==5.3.1 --cases 30
+<span class="c-dim">Recorded CI suite · unpatched build</span>
 <span class="c-red">FAIL 29/30  fidelity_exceeds_physical_bound_1.0 (+3.2e-9)</span>
 <span class="c-red">FAIL  1/30  fidelity_asymmetry</span>
 <span class="c-dim">Downstream: bures_dist(rho,rho)=NaN, bures_angle=NaN</span>
@@ -208,9 +232,9 @@ $ qverif-ci --suite fidelity --solver qutip==5.3.1 --cases 30
           <pre class="code-block"><span class="c-dim"># Exact 1-line upstream fix (qutip/qutip PR #3027, Oct 2026)</span>
 <span class="diff-add">+ eig_vals_non_neg = np.where(eig_vals &gt; settings.core["atol"], eig_vals, 0)</span>
 
-$ qverif-ci --suite fidelity --solver qutip_pr3027 --cases 30
+<span class="c-dim">Recorded CI suite · patched build</span>
   PASS  30/30 rank-deficient states (dim ∈ {4,6,8})
-  PASS  0 ≤ F(ρ,σ) ≤ 1.0 · F(ρ,ρ) = 1.0 · symmetry exact
+  PASS  0 ≤ F(ρ,σ) ≤ 1.0 · F(ρ,ρ) = 1.0 · symmetry checks passed
   PASS  independent SVD oracle match &amp; finite Bures metrics
 
 <span class="c-teal">GATE PASSED: 30/30 · p95 = 0.74 ms · SAFE TO MERGE</span></pre>
@@ -364,16 +388,16 @@ def test_shor_decode():
       </div>
     </section>
 
-    <section class="closing-cta">
+    <section class="closing-cta" id="defect-check">
       <div>
-        <h2>Test QVerif on one historical bug.</h2>
+        <h2>Request a free blinded defect check</h2>
         <p>
-          Send one blinded historical defect and a known-good build. We run an independent physical-oracle CI gate
-          and return the JUnit XML and Markdown report at $0 during Beta.
+          Tell us what your simulator does and which historical bug you want to check.
+          We’ll agree on what to share before running the check and returning a JUnit XML and Markdown report.
         </p>
       </div>
       <div class="hero-btns">
-        <a class="btn-primary" href="mailto:heah@qverif.tech?subject=QVerif%20Blinded%20Defect%20Check%20(Quantum%20Lab)">Send one blinded defect →</a>
+        <a class="btn-primary" href="mailto:heah@qverif.tech?subject=QVerif%20Blinded%20Defect%20Check&amp;body=Simulator%20or%20project%3A%0A%0ABug%20or%20invariant%20to%20check%3A" data-qverif-event="evaluation_request_click" data-qverif-placement="quantum_labs_contact">Email QVerif about your defect ↗</a>
         <a class="btn-secondary" href="../reports.html">Read the reports</a>
       </div>
     </section>

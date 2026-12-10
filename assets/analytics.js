@@ -1,7 +1,7 @@
 /* QVerif Privacy-First Traffic & Conversion Analytics
  *
  * Tracks pageviews, UTM outreach attribution, and high-intent buyer events:
- *   - demo_play / demo_chapter / demo_complete
+ *   - demo_play / demo_complete
  *   - wigner_preset_click
  *   - solutions_nav_click
  *   - comparison_tab_click (e.g. QuTiP 5.3.1 #3024)
@@ -51,7 +51,7 @@
   var utm = {};
   try {
     var params = new URLSearchParams(window.location.search);
-    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
       var v = params.get(k);
       if (v) utm[k] = v;
     });
@@ -138,6 +138,16 @@
         }
       });
     }
+
+    // Technical evaluation funnel
+    document.querySelectorAll("a[data-qverif-event]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        track(link.dataset.qverifEvent, {
+          placement: link.dataset.qverifPlacement,
+          target: link.protocol === "mailto:" ? "email" : link.pathname + link.hash
+        });
+      });
+    });
 
     // 6. Mailto & report exports
     document.querySelectorAll("a[href^='mailto:']").forEach(function (a) {

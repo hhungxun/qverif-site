@@ -59,6 +59,8 @@
       border-bottom: 1px solid var(--line);
     }
     .page-head h1 { font-size: clamp(28px, 3vw, 42px); letter-spacing: -.045em; margin: 0 0 6px; font-weight: 800; }
+    .page-head .report-quickstart { margin-top: 14px; }
+    .report-quickstart a { color: #0f766e; font-weight: 700; text-underline-offset: .2em; }
     .page-head p { color: var(--muted); margin: 0; max-width: 60ch; font-size: 14.5px; }
 
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 20px 0; }
@@ -257,7 +259,10 @@
     <div class="page-head">
       <div>
         <h1>Visual Benchmark Reports</h1>
-        <p>Interactive 3D phase-space replays, log-scale verifier speed horizons, model error spectra, and pipeline architecture.</p>
+        <p>A QuTiP smoke test passed even though the simulator returned a physically impossible fidelity.
+          In a separate 30-case CI suite, QVerif rejected the unpatched build and passed every case after the upstream fix.</p>
+        <p class="report-quickstart"><a href="solutions/quantum-labs.html#qutip-quickstart"
+           data-qverif-event="case_study_click" data-qverif-placement="reports_intro">Run the QuTiP example ↗</a></p>
       </div>
       <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
         <div class="mono" id="report-meta" style="font-size:12px; color:var(--muted);">Loading telemetry...</div>

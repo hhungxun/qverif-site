@@ -178,6 +178,7 @@ h1 {
   padding-block: var(--space);
   border-bottom: 1px solid var(--line);
 }
+#qutip-quickstart, #defect-check { scroll-margin-top: 88px; }
 .sec-head { margin-bottom: 32px; max-width: 58ch; }
 .sec h2 {
   font-size: clamp(26px, 3vw, 38px); line-height: 1.12;
@@ -318,6 +319,7 @@ footer {
 }
 @media (max-width: 640px) {
   .compact-list, .sol-strip { grid-template-columns: minmax(0, 1fr); }
+  #qutip-quickstart, #defect-check { scroll-margin-top: 150px; }
   .header-inner { align-items: flex-start; gap: 8px; }
       nav { width: 100%; gap: 8px 16px; }
       .nav-drop-menu { left: 0; width: min(320px, calc(100vw - 40px)); }
