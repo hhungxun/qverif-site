@@ -20,6 +20,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="shortcut icon" href="assets/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/calibration.css" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -219,6 +220,11 @@
       display: block; font: 12.5px/1.4 "Inter", sans-serif;
       color: var(--muted); margin-top: 2px;
     }
+    @media (max-width: 560px) {
+      nav { position: relative; width: 100%; gap: 12px; }
+      .nav-drop { position: static; }
+      .nav-drop-menu { left: 0; width: min(336px, 100%); min-width: 0; }
+    }
   </style>
 </head>
 <body>
@@ -273,12 +279,107 @@
       </div>
     </div>
 
-    <div class="tabs" role="tablist">
+    <div class="tabs" role="group" aria-label="Report views">
       <button class="tab-btn active" data-tab="benchmarks">01 // Benchmarks &amp; Speed</button>
       <button class="tab-btn" data-tab="replay">02 // 3D Phase-Space Replay</button>
       <button class="tab-btn" data-tab="traces">03 // Model Error Spectrum</button>
+      <button class="tab-btn" type="button" data-tab="calibration">Calibration</button>
       <button class="tab-btn" data-tab="spec">04 // Architecture &amp; Spec</button>
     </div>
+
+    <section id="tab-calibration" class="panel" aria-label="Recorded calibration results">
+    <!-- INTERACTIVE VISUALIZATIONS -->
+    <div class="calibration-head">
+      <div>
+        <span class="tag" id="liveTag">Exploratory Recorded Runs · 66 Scored Episodes</span>
+        <h2>Recorded calibration results</h2>
+      </div>
+      <p>Inspect per-run sample sizes and Wilson 95% intervals. These exploratory runs are a snapshot of the configurations tested.</p>
+    </div>
+    <div class="disc-banner" id="accountingBanner">Loading episode accounting...</div>
+
+    <section class="viz-grid">
+      <div class="viz-panel">
+        <div class="viz-head-row">
+          <div>
+            <span class="viz-eyebrow">Pass rates</span>
+            <h3>Recorded runs and reference strategies</h3>
+          </div>
+          <div class="mini-pills" id="barFilterPills">
+            <button class="mini-pill active" data-filter="tomo">Virtual Lab</button>
+            <button class="mini-pill" data-filter="cat">Cat State</button>
+            <button class="mini-pill" data-filter="qec">QEC</button>
+            <button class="mini-pill" data-filter="all">All</button>
+          </div>
+        </div>
+        <p class="viz-sub">Pass rate with 95% Wilson intervals. Select any row for telemetry.</p>
+        <div class="bar-list" id="modelBars"></div>
+        <div class="inspect-strip" id="barInspector" aria-live="polite">Select any row above to inspect detailed telemetry.</div>
+      </div>
+
+      <div class="viz-panel">
+        <div class="viz-head-row">
+          <div>
+            <span class="viz-eyebrow">Difficulty Scaling</span>
+            <h3 id="tierChartTitle">Adaptive strategy vs. blind probing</h3>
+          </div>
+          <div class="mini-pills" id="tierEnvPills">
+            <button class="mini-pill active" data-env="tomo">Tomography</button>
+            <button class="mini-pill" data-env="qw">Quantum Walk</button>
+          </div>
+        </div>
+        <p class="viz-sub" id="tierChartSub">Select a tier to compare pass rates and shot budgets.</p>
+        <div class="canvas-rel">
+          <canvas id="tierCanvas" role="img" aria-label="Pass rate across easy, medium, and hard tiers"></canvas>
+        </div>
+        <div class="chart-options" id="tierOptions" aria-label="Inspect a difficulty tier"></div>
+        <div class="inspect-strip" id="tierTip" aria-live="polite"></div>
+        <div class="chart-legend" id="tierLegend">
+          <span><i class="swatch" style="background:#0f766e;"></i>Physics-aware strategy</span>
+          <span><i class="swatch" style="background:#d9381e;"></i>Naive baseline</span>
+          <span><i class="swatch" style="background:rgba(15,118,110,.16); border:1px solid #0f766e;"></i>Adaptive lift (+pp)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="viz-grid">
+      <div class="viz-panel">
+        <span class="viz-eyebrow">Failure modes</span>
+        <h3>Why models failed</h3>
+        <p class="viz-sub">Select a category to inspect affected models across recorded runs.</p>
+        <div class="donut-wrap">
+          <svg id="failureDonut" aria-hidden="true" viewBox="0 0 180 180" style="width:176px; height:176px; margin:0 auto; display:block;"></svg>
+          <div class="donut-list" id="donutList"></div>
+        </div>
+        <div class="inspect-strip" id="donutDetail" aria-live="polite">Select a category above to see affected models.</div>
+      </div>
+
+      <div class="viz-panel">
+        <div class="viz-head-row">
+          <div>
+            <span class="viz-eyebrow">Resource use</span>
+            <h3>Pass rate vs. compute &amp; tool use</h3>
+          </div>
+          <div class="mini-pills" id="paretoAxisPills">
+            <button class="mini-pill active" data-x="tokens">Tokens</button>
+            <button class="mini-pill" data-x="py">Python</button>
+            <button class="mini-pill" data-x="shots">Shots</button>
+          </div>
+        </div>
+        <p class="viz-sub">Select a bubble or model to inspect pass rate and resource use.</p>
+        <div class="canvas-rel">
+          <canvas id="paretoCanvas" role="img" aria-label="Pass rate vs resource efficiency scatter plot"></canvas>
+        </div>
+        <div class="chart-options" id="paretoOptions" aria-label="Inspect a model"></div>
+        <div class="inspect-strip" id="paretoTip" aria-live="polite"></div>
+        <div class="chart-legend">
+          <span><i class="swatch" style="background:#0f766e; opacity:.22; border:1px solid #0f766e;"></i>Exploratory target band (10–60%)</span>
+          <span><i class="swatch" style="background:#1d4ed8; border-radius:50%;"></i>Bubble size = Mean Fidelity</span>
+        </div>
+      </div>
+    </section>
+
+    </section>
 
     <!-- TAB 1: BENCHMARKS & SPEED HORIZON -->
     <section id="tab-benchmarks" class="panel active">
@@ -480,18 +581,28 @@
       const qw = data.environments.find(e => e.id === 'ctqw-hidden-graph-id');
       const rep = data.replay;
 
-      // Tab switcher
-      document.querySelectorAll('.tab-btn').forEach(btn => {
+      const reportTabs = [...document.querySelectorAll('.tab-btn')];
+      function selectReport(tab) {
+        if (!reportTabs.some(btn => btn.dataset.tab === tab)) return;
+        reportTabs.forEach(btn => {
+          const active = btn.dataset.tab === tab;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active);
+          document.getElementById('tab-' + btn.dataset.tab).classList.toggle('active', active);
+        });
+        if (tab === 'benchmarks') { drawDualTier(); drawLatency(); }
+        if (tab === 'replay') { drawReplay2D(); drawConvergence(); }
+        if (tab === 'traces') { drawScatter(); }
+      }
+      reportTabs.forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-          document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-          if (btn.dataset.tab === 'benchmarks') { drawDualTier(); drawLatency(); }
-          if (btn.dataset.tab === 'replay') { drawReplay2D(); drawConvergence(); }
-          if (btn.dataset.tab === 'traces') { drawScatter(); }
+          history.pushState(null, '', '#' + btn.dataset.tab);
+          selectReport(btn.dataset.tab);
         });
       });
+      const selectLinkedReport = () => selectReport(location.hash.slice(1) || 'benchmarks');
+      window.addEventListener('hashchange', selectLinkedReport);
+      requestAnimationFrame(selectLinkedReport);
 
       // ===== TAB 1A: DUAL TIER SEPARATION CHART =====
       function drawDualTier() {
@@ -1079,6 +1190,7 @@
       });
     })();
   </script>
+  <script src="assets/calibration.js" defer></script>
   <script src="solutions/solutions.js"></script>
   <script defer src="assets/analytics.js"></script>
 </body>
