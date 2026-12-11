@@ -828,20 +828,20 @@
           </ul>
           <div class="binary-downloads" role="group" aria-label="Download the Free binary">
             <div class="binary-download">
-              <a href="downloads/qverif-1.1.0-cp313-cp313-win_amd64.whl" download data-qverif-event="binary_download_click" data-qverif-placement="physics_free">Download Windows x64</a>
-              <a class="binary-checksum" href="downloads/qverif-1.1.0-cp313-cp313-win_amd64.whl.sha256" aria-label="Windows x64 SHA-256 checksum">SHA-256</a>
+              <a href="downloads/qverif-1.2.0-cp313-cp313-win_amd64.whl" download data-qverif-event="binary_download_click" data-qverif-placement="physics_free">Download Windows x64</a>
+              <a class="binary-checksum" href="downloads/qverif-1.2.0-cp313-cp313-win_amd64.whl.sha256" aria-label="Windows x64 SHA-256 checksum">SHA-256</a>
             </div>
             <div class="binary-download">
-              <a href="downloads/macos-arm64/qverif-1.1.0-cp313-cp313-macosx_10_13_universal2.whl" download data-qverif-event="binary_download_click" data-qverif-placement="physics_free">Download macOS Apple Silicon</a>
-              <a class="binary-checksum" href="downloads/macos-arm64/qverif-1.1.0-cp313-cp313-macosx_10_13_universal2.whl.sha256" aria-label="macOS Apple Silicon SHA-256 checksum">SHA-256</a>
+              <a href="downloads/macos-arm64/qverif-1.2.0-cp313-cp313-macosx_10_13_universal2.whl" download data-qverif-event="binary_download_click" data-qverif-placement="physics_free">Download macOS Apple Silicon</a>
+              <a class="binary-checksum" href="downloads/macos-arm64/qverif-1.2.0-cp313-cp313-macosx_10_13_universal2.whl.sha256" aria-label="macOS Apple Silicon SHA-256 checksum">SHA-256</a>
             </div>
             <div class="binary-download">
-              <a href="downloads/macos-x86_64/qverif-1.1.0-cp313-cp313-macosx_10_13_universal2.whl" download data-qverif-event="binary_download_click" data-qverif-placement="physics_free">Download macOS Intel</a>
-              <a class="binary-checksum" href="downloads/macos-x86_64/qverif-1.1.0-cp313-cp313-macosx_10_13_universal2.whl.sha256" aria-label="macOS Intel SHA-256 checksum">SHA-256</a>
+              <a href="downloads/macos-x86_64/qverif-1.2.0-cp313-cp313-macosx_10_13_universal2.whl" download data-qverif-event="binary_download_click" data-qverif-placement="physics_free">Download macOS Intel</a>
+              <a class="binary-checksum" href="downloads/macos-x86_64/qverif-1.2.0-cp313-cp313-macosx_10_13_universal2.whl.sha256" aria-label="macOS Intel SHA-256 checksum">SHA-256</a>
             </div>
             <div class="binary-download">
-              <a href="downloads/qverif-1.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl" download data-qverif-event="binary_download_click" data-qverif-placement="physics_free">Download Linux x86-64</a>
-              <a class="binary-checksum" href="downloads/qverif-1.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.sha256" aria-label="Linux x86-64 SHA-256 checksum">SHA-256</a>
+              <a href="downloads/qverif-1.2.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl" download data-qverif-event="binary_download_click" data-qverif-placement="physics_free">Download Linux x86-64</a>
+              <a class="binary-checksum" href="downloads/qverif-1.2.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.sha256" aria-label="Linux x86-64 SHA-256 checksum">SHA-256</a>
             </div>
           </div>
           <p class="binary-install-note">Install the downloaded wheel with <code>py -3.13 -m pip install &lt;wheel&gt;</code> on Windows or <code>python3.13 -m pip install &lt;wheel&gt;</code> on macOS and Linux.</p>
@@ -850,7 +850,7 @@
           <span class="tag">Individual licence</span>
           <h3>Physics Pro</h3>
           <div class="price-num">$39 <small>monthly · $390 yearly</small></div>
-          <p class="p-sub">Compiled wheel and signed offline licence for one developer.</p>
+          <p class="p-sub">Compiled wheel for one developer with online activation on one device.</p>
           <ul class="p-list">
             <li>Fuzz beyond the 30-case limit of the unlicensed binary</li>
             <li>Runnable reproducer exports and CI reports</li>
@@ -892,7 +892,7 @@
             <tr><th scope="row">Best for</th><td>Trying the checks</td><td>One developer running regular CI</td><td>A scoped team evaluation</td></tr>
             <tr><th scope="row">Fuzz cases per run</th><td>Up to 30</td><td>Unlimited</td><td>Unlimited</td></tr>
             <tr><th scope="row">Runnable reproducers and CI reports</th><td>—</td><td>Included</td><td>Included</td></tr>
-            <tr><th scope="row">Offline access</th><td>No key required</td><td>Signed licence for one developer</td><td>Signed team licence for four weeks</td></tr>
+            <tr><th scope="row">Licence and activation</th><td>No key required</td><td>One device with online activation</td><td>Offline team licence for four weeks</td></tr>
             <tr><th scope="row">Guided CI integration and written evaluation</th><td>—</td><td>—</td><td>Included</td></tr>
           </tbody>
           <tfoot>
@@ -966,7 +966,7 @@
           </details>
           <details>
             <summary>Can we run QVerif completely offline / air-gapped?</summary>
-            <p>Yes. Install the compiled wheel on a supported machine, then run <code>qverif-license install license.key</code>. It verifies the signature and expiry locally. For Pro, we use your Stripe checkout email to arrange delivery of the wheel and key.</p>
+            <p>Physics Free, Physics Pilot and the sealed environment plans can run offline after installation. Physics Pro needs internet access to activate on one device and check its licence when running paid commands. To activate, install the wheel and run <code>qverif-license install license.key</code>. We email the Pro wheel and key to your Stripe checkout address. For CI, use the same persistent runner. Contact us for a device transfer or for CI that uses rotating runners. We record a hashed device identifier and the result of each activation check.</p>
           </details>
           <details>
             <summary>How fast does it plug into our existing pytest or GitHub Actions CI?</summary>
